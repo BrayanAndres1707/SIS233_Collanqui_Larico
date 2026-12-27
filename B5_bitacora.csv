@@ -1,9 +1,0 @@
-paso,accion,registros_entrada,registros_salida,criterio,justificacion_antes_de_resultados,archivo_salida
-1,lectura de crudos,24120,24120,SHA-256 verificado contra B3_hashes_crudos.txt,No se modifica ningún archivo de datos/crudos/; solo lectura,B3_hashes_crudos.txt
-2,normalización tidy,12000,12000,Una fila por mensaje; cada columna una variable; tipos booleanos y numéricos explícitos,"Wickham (2014), Tidy data, DOI 10.18637/jss.v059.i10",datos/procesados/tidy_mensajes.csv
-3,detección y marcado de anomalías,12000,12000,"latencia fuera [0,500) ms, wire_bytes < app_bytes, overhead_bytes < 0, exposición fuera [0,1]",Se marcan sin borrar; no se decide exclusión alguna observando resultados,datos/procesados/tidy_mensajes.csv
-4,registro de campos faltantes,12000,12000,rss_kb nulo en 100 %; decrypt_ok y tls_version nulos donde no aplica,No se imputan valores: la memoria dinámica no fue instrumentada y se declara como pendiente,B2_validez_confiabilidad.md
-5,decisión de exclusión principal,12000,12000,Cero exclusiones; registro_valido=true para los 12000 mensajes,"Antes de mirar resultados: los desajustes tópico/tipo son condición de prueba deliberada (337 por escenario, 1348 en total) y forman parte del mecanismo P3",B5_bitacora.csv
-6,decisión de depuración alternativa (sensibilidad),12000,10652,Excluir filas con desajuste_topico_tipo=true,Definida antes de analizar: evalúa si la conclusión depende de los mensajes con declaración engañosa,B5_sensibilidad.csv
-7,agregación por bloque y bootstrap,12000,120,"Media por bloque, IC95 percentil bootstrap 2000 reamuestreas con semilla 20261020",Respeta el apareamiento por bloque y evita seudo-replicación,B5_resultados.csv
-8,sensibilidad de políticas,12000,120,"P1, P2, P3, P4 sobre datos/crudos/sensitivity/ con la misma semilla",Contrasta la regla selectiva frente a alternativas uniformes o compuestas,B5_sensibilidad.csv
