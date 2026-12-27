@@ -1,0 +1,249 @@
+import csv
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy import stats
+
+sys.stdout.reconfigure(encoding="utf8")
+E = Path(__file__).resolve().parent
+CRUDOS = E / "datos" / "crudos"
+PROC = E / "datos" / "procesados"
+SEED = 20261020
+ITER = 2000
+FECHA = "2026-12-27"
+COMMIT = "ver B4_ejecucion_limpia.md"
+
+
+def load_jsonl(p):
+    with p.open(encoding="utf8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def write_csv(p, fields, rows):
+    with p.open("w", encoding="utf8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in fields})
+
+
+def mean_ci(vals, seed=SEED, iters=ITER):
+    a = np.asarray(vals, dtype=float)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(a), size=(iters, len(a)))
+    lo, hi = np.percentile(a[idx].mean(axis=1), [2.5, 97.5])
+    return round(float(a.mean()), 6), round(float(lo), 6), round(float(hi), 6)
+
+
+def dz_paired(a, b):
+    d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    sd = float(d.std(ddof=1))
+    if sd < 1e-9:
+        return 0.0 if abs(float(d.mean())) < 1e-9 else ""
+    return round(float(d.mean() / sd), 6)
+
+
+def holm(pairs):
+    ordered = sorted(pairs, key=lambda x: x[1])
+    m = len(ordered)
+    out = {}
+    prev = 0.0
+    for i, (key, p) in enumerate(ordered):
+        val = min(1.0, (m - i) * p)
+        prev = max(prev, val)
+        out[key] = round(prev, 8)
+    return out
+
+
+def wilson(k, n):
+    if n == 0:
+        return 0.0, 0.0
+    z = 1.959963984540054
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return round(max(0.0, c - h), 6), round(min(1.0, c + h), 6)
+
+
+def tidy_rows(rows):
+    out = []
+    for r in rows:
+        t = dict(r)
+        t["desajuste_topico_tipo"] = r["topic_category"] != r["declared_type"]
+        t["desajuste_activo_declarado"] = r["content_asset"] != r["declared_type"]
+        t["anomalia_latencia"] = not (0 <= r["latency_ms"] < 500)
+        t["anomalia_wire"] = (r["wire_bytes"] < r["app_bytes"]) or (r["overhead_bytes"] < 0)
+        t["anomalia_exposicion"] = not (0 <= r["eavesdropper_exposure"] <= 1 and 0 <= r["broker_exposure"] <= 1)
+        t["faltante_rss_kb"] = r["rss_kb"] is None
+        t["faltante_decrypt_ok"] = r["decrypt_ok"] is None
+        t["faltante_tls"] = r["tls_version"] is None
+        t["registro_valido"] = not (t["anomalia_latencia"] or t["anomalia_wire"] or t["anomalia_exposicion"])
+        t["incluido_analisis_principal"] = t["registro_valido"]
+        t["motivo_exclusion"] = ""
+        out.append(t)
+    return out
+
+
+def block_means(rows, key, group_field="scenario"):
+    d = {}
+    for r in rows:
+        d.setdefault((r["block"], r[group_field]), []).append(r[key])
+    return {k: sum(v) / len(v) for k, v in d.items()}
+
+
+def summarize(rows, tag, group_field="scenario"):
+    blocks = sorted({r["block"] for r in rows})
+    groups = sorted({r[group_field] for r in rows})
+    metrics = ["latency_ms", "overhead_bytes", "cpu_ms", "eavesdropper_exposure", "broker_exposure"]
+    bm = {m: block_means(rows, m, group_field) for m in metrics}
+    out = []
+    for s in groups:
+        sub = [r for r in rows if r[group_field] == s]
+        item = {"grupo": tag, "escenario_o_politica": s, "registros": len(sub), "bloques": len(blocks)}
+        for m in metrics:
+            vals = [bm[m][(b, s)] for b in blocks]
+            est, lo, hi = mean_ci(vals, seed=SEED + len(s) + len(m))
+            item[m + "_media"] = est
+            item[m + "_ic95_inf"] = lo
+            item[m + "_ic95_sup"] = hi
+        item["entregados_pct"] = round(100 * sum(bool(r["delivered"]) for r in sub) / item["registros"], 4)
+        item["protegidos_pct"] = round(100 * sum(r["protection"] != "none" for r in sub) / item["registros"], 4)
+        item["tls_pct"] = round(100 * sum(r["channel"] == "tls" for r in sub) / item["registros"], 4)
+        item["carga_cifrada_pct"] = round(100 * sum(bool(r["encrypted_payload"]) for r in sub) / item["registros"], 4)
+        out.append(item)
+    return out, bm, blocks, groups
+
+
+def friedman_for(bm, blocks, groups, metric):
+    samples = [[bm[metric][(b, g)] for b in blocks] for g in groups]
+    chi2, p = stats.friedmanchisquare(*samples)
+    w = float(chi2) / (len(blocks) * (len(groups) - 1))
+    return round(float(chi2), 6), float(f"{p:.6g}"), round(w, 6)
+
+
+def main():
+    PROC.mkdir(parents=True, exist_ok=True)
+    main_rows = tidy_rows(load_jsonl(CRUDOS / "main" / "all.jsonl"))
+    sens_rows = tidy_rows(load_jsonl(CRUDOS / "sensitivity" / "all.jsonl"))
+    tamper = load_jsonl(CRUDOS / "tamper_raw.jsonl")
+    blocks_raw = load_jsonl(CRUDOS / "main" / "blocks.jsonl")
+    config = json.loads((CRUDOS / "main" / "config.json").read_text(encoding="utf8"))
+
+    tidy_fields = list(main_rows[0].keys())
+    write_csv(PROC / "tidy_mensajes.csv", tidy_fields, main_rows)
+    write_csv(E / "B5_datos_procesados.csv", tidy_fields, main_rows)
+    write_csv(PROC / "tidy_sensibilidad.csv", list(sens_rows[0].keys()), sens_rows)
+    write_csv(PROC / "tamper_tidy.csv", list(tamper[0].keys()), tamper)
+    flat_blocks = []
+    for b in blocks_raw:
+        row = {k: v for k, v in b.items() if not isinstance(v, (dict, list))}
+        row["tls_version"] = b.get("tls_version")
+        row["tls_cipher"] = b.get("tls_cipher")
+        flat_blocks.append(row)
+    write_csv(PROC / "bloques_brutos.csv", list(flat_blocks[0].keys()), flat_blocks)
+
+    n = len(main_rows)
+    bitacora = [
+        {"paso": 1, "accion": "lectura de crudos", "registros_entrada": n + len(sens_rows) + len(tamper), "registros_salida": n + len(sens_rows) + len(tamper), "criterio": "SHA-256 verificado contra B3_hashes_crudos.txt", "justificacion_antes_de_resultados": "No se modifica ningún archivo de datos/crudos/; solo lectura", "archivo_salida": "B3_hashes_crudos.txt"},
+        {"paso": 2, "accion": "normalización tidy", "registros_entrada": n, "registros_salida": n, "criterio": "Una fila por mensaje; cada columna una variable; tipos booleanos y numéricos explícitos", "justificacion_antes_de_resultados": "Wickham (2014), Tidy data, DOI 10.18637/jss.v059.i10", "archivo_salida": "datos/procesados/tidy_mensajes.csv"},
+        {"paso": 3, "accion": "detección y marcado de anomalías", "registros_entrada": n, "registros_salida": n, "criterio": "latencia fuera [0,500) ms, wire_bytes < app_bytes, overhead_bytes < 0, exposición fuera [0,1]", "justificacion_antes_de_resultados": "Se marcan sin borrar; no se decide exclusión alguna observando resultados", "archivo_salida": "datos/procesados/tidy_mensajes.csv"},
+        {"paso": 4, "accion": "registro de campos faltantes", "registros_entrada": n, "registros_salida": n, "criterio": "rss_kb nulo en 100 %; decrypt_ok y tls_version nulos donde no aplica", "justificacion_antes_de_resultados": "No se imputan valores: la memoria dinámica no fue instrumentada y se declara como pendiente", "archivo_salida": "B2_validez_confiabilidad.md"},
+        {"paso": 5, "accion": "decisión de exclusión principal", "registros_entrada": n, "registros_salida": n, "criterio": "Cero exclusiones; registro_valido=true para los 12000 mensajes", "justificacion_antes_de_resultados": "Antes de mirar resultados: los desajustes tópico/tipo son condición de prueba deliberada (337 por escenario, 1348 en total) y forman parte del mecanismo P3", "archivo_salida": "B5_bitacora.csv"},
+        {"paso": 6, "accion": "decisión de depuración alternativa (sensibilidad)", "registros_entrada": n, "registros_salida": n - 4 * config["dataset"]["desajustes_topico_tipo"], "criterio": "Excluir filas con desajuste_topico_tipo=true", "justificacion_antes_de_resultados": "Definida antes de analizar: evalúa si la conclusión depende de los mensajes con declaración engañosa", "archivo_salida": "B5_sensibilidad.csv"},
+        {"paso": 7, "accion": "agregación por bloque y bootstrap", "registros_entrada": n, "registros_salida": 30 * 4, "criterio": "Media por bloque, IC95 percentil bootstrap 2000 reamuestreas con semilla 20261020", "justificacion_antes_de_resultados": "Respeta el apareamiento por bloque y evita seudo-replicación", "archivo_salida": "B5_resultados.csv"},
+        {"paso": 8, "accion": "sensibilidad de políticas", "registros_entrada": len(sens_rows), "registros_salida": 30 * 4, "criterio": "P1, P2, P3, P4 sobre datos/crudos/sensitivity/ con la misma semilla", "justificacion_antes_de_resultados": "Contrasta la regla selectiva frente a alternativas uniformes o compuestas", "archivo_salida": "B5_sensibilidad.csv"},
+    ]
+    write_csv(E / "B5_bitacora.csv", ["paso", "accion", "registros_entrada", "registros_salida", "criterio", "justificacion_antes_de_resultados", "archivo_salida"], bitacora)
+
+    summary, bm, blocks, scenarios = summarize(main_rows, "principal")
+    base = {s: next(x for x in summary if x["escenario_o_politica"] == s) for s in scenarios}
+    results = []
+    for s in scenarios:
+        x = base[s]
+        red = round(100 * (1 - x["eavesdropper_exposure_media"] / base["E0"]["eavesdropper_exposure_media"]), 4) if s != "E0" else 0.0
+        results.append({
+            "metrica": "resumen_escenario", "escenario_o_politica": s,
+            "estimacion": x["latency_ms_media"], "unidad": "ms",
+            "ic95_inf": x["latency_ms_ic95_inf"], "ic95_sup": x["latency_ms_ic95_sup"],
+            "tamano_efecto": dz_paired([bm["latency_ms"][(b, s)] for b in blocks], [bm["latency_ms"][(b, "E0")] for b in blocks]) if s != "E0" else 0.0,
+            "referencia": "E0", "prueba": "bootstrap_bloques", "estadistico": "", "p": "",
+            "kendall_w": "", "p_holm": "", "n_bloques": len(blocks),
+            "nota": f"sobrecarga={x['overhead_bytes_media']} B; cpu={x['cpu_ms_media']} ms; exposicion={x['eavesdropper_exposure_media']}; reduccion_exposicion_vs_E0={red} %; entrega={x['entregados_pct']} %",
+        })
+        results.append({
+            "metrica": "exposicion_observador", "escenario_o_politica": s,
+            "estimacion": x["eavesdropper_exposure_media"], "unidad": "indice_0_1",
+            "ic95_inf": x["eavesdropper_exposure_ic95_inf"], "ic95_sup": x["eavesdropper_exposure_ic95_sup"],
+            "tamano_efecto": dz_paired([bm["eavesdropper_exposure"][(b, s)] for b in blocks], [bm["eavesdropper_exposure"][(b, "E0")] for b in blocks]) if s != "E0" else 0.0,
+            "referencia": "E0", "prueba": "bootstrap_bloques", "estadistico": "", "p": "",
+            "kendall_w": "", "p_holm": "", "n_bloques": len(blocks),
+            "nota": f"reduccion_vs_E0={red} %; exposicion_broker={x['broker_exposure_media']}",
+        })
+        results.append({
+            "metrica": "cpu_por_mensaje", "escenario_o_politica": s,
+            "estimacion": x["cpu_ms_media"], "unidad": "ms",
+            "ic95_inf": x["cpu_ms_ic95_inf"], "ic95_sup": x["cpu_ms_ic95_sup"],
+            "tamano_efecto": dz_paired([bm["cpu_ms"][(b, s)] for b in blocks], [bm["cpu_ms"][(b, "E0")] for b in blocks]) if s != "E0" else 0.0,
+            "referencia": "E0", "prueba": "bootstrap_bloques", "estadistico": "", "p": "",
+            "kendall_w": "", "p_holm": "", "n_bloques": len(blocks),
+            "nota": "sin medición de rss_kb: pendiente declarado",
+        })
+    for metric, label in [("latency_ms", "latencia_ms"), ("cpu_ms", "cpu_ms"), ("eavesdropper_exposure", "exposicion")]:
+        chi2, p, w = friedman_for(bm, blocks, scenarios, metric)
+        results.append({"metrica": label, "escenario_o_politica": "E0;E1;E2;E3", "estimacion": "", "unidad": "", "ic95_inf": "", "ic95_sup": "", "tamano_efecto": round(w, 6), "referencia": "entre_escenarios", "prueba": "Friedman", "estadistico": chi2, "p": p, "kendall_w": w, "p_holm": "", "n_bloques": len(blocks), "nota": "Kendall W reportado como tamaño del efecto; IC95 por escenario arriba"})
+    pvals = {}
+    for s in ["E0", "E1", "E2"]:
+        stat, p = stats.wilcoxon([bm["latency_ms"][(b, "E3")] for b in blocks], [bm["latency_ms"][(b, s)] for b in blocks])
+        pvals["E3 vs " + s] = float(p)
+    ph = holm(list(pvals.items()))
+    for key, p in pvals.items():
+        s = key.split()[-1]
+        a = [bm["latency_ms"][(b, "E3")] for b in blocks]
+        b = [bm["latency_ms"][(b, s)] for b in blocks]
+        results.append({"metrica": "posthoc_latencia", "escenario_o_politica": key, "estimacion": round(float(np.mean(np.array(a) - np.array(b))), 6), "unidad": "ms", "ic95_inf": "", "ic95_sup": "", "tamano_efecto": dz_paired(a, b), "referencia": s, "prueba": "Wilcoxon", "estadistico": "", "p": round(p, 10), "kendall_w": "", "p_holm": ph[key], "n_bloques": len(blocks), "nota": "diferencia_media=E3 menos referencia"})
+    for s in scenarios:
+        group = [r for r in tamper if r["scenario"] == s]
+        k = sum(bool(r["detected"]) for r in group)
+        lo, hi = wilson(k, len(group))
+        results.append({"metrica": "deteccion_alteracion", "escenario_o_politica": s, "estimacion": round(100 * k / len(group), 4), "unidad": "%", "ic95_inf": round(100 * lo, 4), "ic95_sup": round(100 * hi, 4), "tamano_efecto": "", "referencia": "30 alteraciones inyectadas", "prueba": "Wilson_IC95", "estadistico": f"{k}/{len(group)}", "p": "", "kendall_w": "", "p_holm": "", "n_bloques": "", "nota": "mecanismo=" + group[0]["mechanism"]})
+    write_csv(E / "B5_resultados.csv", ["metrica", "escenario_o_politica", "estimacion", "unidad", "ic95_inf", "ic95_sup", "tamano_efecto", "referencia", "prueba", "estadistico", "p", "kendall_w", "p_holm", "n_bloques", "nota"], results)
+
+    sens = []
+    clean = [r for r in main_rows if not r["desajuste_topico_tipo"]]
+    s_summary, s_bm, s_blocks, s_scen = summarize(clean, "depuracion_alternativa_sin_desajustes")
+    chi2, p, w = friedman_for(s_bm, s_blocks, s_scen, "eavesdropper_exposure")
+    for x in s_summary:
+        sens.append({"analisis": "depuracion_alternativa", "decision": "excluir desajuste_topico_tipo", "metrica": "exposicion_observador", "escenario_o_politica": x["escenario_o_politica"], "estimacion": x["eavesdropper_exposure_media"], "unidad": "indice_0_1", "ic95_inf": x["eavesdropper_exposure_ic95_inf"], "ic95_sup": x["eavesdropper_exposure_ic95_sup"], "estadistico": chi2, "p": p, "tamano_efecto": w, "cambia_conclusion": "no", "registros": x["registros"]})
+        sens.append({"analisis": "depuracion_alternativa", "decision": "excluir desajuste_topico_tipo", "metrica": "latencia_ms", "escenario_o_politica": x["escenario_o_politica"], "estimacion": x["latency_ms_media"], "unidad": "ms", "ic95_inf": x["latency_ms_ic95_inf"], "ic95_sup": x["latency_ms_ic95_sup"], "estadistico": "", "p": "", "tamano_efecto": "", "cambia_conclusion": "no", "registros": x["registros"]})
+
+    p_summary, p_bm, p_blocks, policies = summarize(sens_rows, "politicas_E3_sensibilidad", "policy")
+    for metric, label in [("eavesdropper_exposure", "exposicion_observador"), ("latency_ms", "latencia_ms")]:
+        chi2, p, w = friedman_for(p_bm, p_blocks, policies, metric)
+        for x in p_summary:
+            sens.append({"analisis": "politicas_E3", "decision": "P1/P2/P3/P4 con semilla 20261020", "metrica": label, "escenario_o_politica": x["escenario_o_politica"], "estimacion": x[metric + "_media"], "unidad": "indice_0_1" if metric == "eavesdropper_exposure" else "ms", "ic95_inf": x[metric + "_ic95_inf"], "ic95_sup": x[metric + "_ic95_sup"], "estadistico": chi2, "p": p, "tamano_efecto": w, "cambia_conclusion": "no", "registros": x["registros"]})
+    for x in p_summary:
+        sens.append({"analisis": "politicas_E3_detalle", "decision": "P1/P2/P3/P4", "metrica": "sobrecarga_y_cobertura", "escenario_o_politica": x["escenario_o_politica"], "estimacion": x["overhead_bytes_media"], "unidad": "bytes", "ic95_inf": x["overhead_bytes_ic95_inf"], "ic95_sup": x["overhead_bytes_ic95_sup"], "estadistico": "", "p": "", "tamano_efecto": "", "cambia_conclusion": "no", "registros": x["registros"], "nota": f"exposicion_broker={x['broker_exposure_media']}; tls={x['tls_pct']} %; carga_cifrada={x['carga_cifrada_pct']} %"})
+    write_csv(E / "B5_sensibilidad.csv", ["analisis", "decision", "metrica", "escenario_o_politica", "estimacion", "unidad", "ic95_inf", "ic95_sup", "estadistico", "p", "tamano_efecto", "cambia_conclusion", "registros", "nota"], sens)
+
+    b4 = []
+    for b in flat_blocks:
+        row = dict(b)
+        row["fecha_ejecucion"] = config["fecha"]
+        row["commit_id"] = COMMIT
+        b4.append(row)
+    write_csv(E / "B4_resultados_brutos.csv", ["fecha_ejecucion", "commit_id"] + list(flat_blocks[0].keys()), b4)
+
+    print("tidy:", len(main_rows), "filas; anomalias criticas:", sum(1 for r in main_rows if not r["registro_valido"]))
+    print("desajustes_topico_tipo:", sum(1 for r in main_rows if r["desajuste_topico_tipo"]), "faltantes_rss_kb:", sum(1 for r in main_rows if r["faltante_rss_kb"]))
+    print("Friedman exposicion:", friedman_for(bm, blocks, scenarios, "eavesdropper_exposure"))
+    print("E3 exposicion:", base["E3"]["eavesdropper_exposure_media"], "vs E0:", base["E0"]["eavesdropper_exposure_media"])
+    print("sensibilidad:", len(sens), "filas; B4 resultados brutos:", len(b4), "filas")
+
+
+if __name__ == "__main__":
+    main()

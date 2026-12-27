@@ -1,0 +1,17 @@
+# Revista objetivo (Bloque 8)
+
+**Revista seleccionada:** *Journal of Telecommunications and Information Technology* (JTIT), e-ISSN 1899-8852, publicada trimestralmente desde 2000 por el National Institute of Telecommunications – State Research Institute (Varsovia, Polonia).
+
+**URL oficial verificada:** `https://www.jtit.pl/jtit/about/submissions` (instrucciones a los autores, HTTP 200, captura `fuentes/revista.png`, `fuentes/revista.json`, `fuentes/revista.txt`, consulta `2026-12-27T03:17-05:00`, Chromium 152.0.7977.8). Criterios de alcance, indexación y acceso abierto contrastados en `https://www.jtit.pl/jtit/about` (HTTP 200, captura `fuentes/revista_about.png`, `fuentes/revista_about.json`, `fuentes/revista_about.txt`, misma fecha) y en la captura previa de alcance `fuentes/previo_alcance.png`.
+
+## Criterios verificables (3)
+
+1. **Alineación temática y tipo de contribución:** JTIT centra su alcance en «network and information security», «network management, protocols, software and middleware, quality of service» y «original contributions … with a focus on experimental research results». El manuscrito propone y evalúa experimentalmente un mecanismo de protección selectiva para MQTT en internet de las cosas, con índices de exposición, latencia, sobrecarga y detección de alteraciones, lo que coincide con la categoría *Research article* sometida a revisión por pares a doble ciego.
+2. **Indexación y visibilidad:** La revista declara estar indexada y resumida en Scopus (CiteScore 2025 = 2,7; SJR 2025 = 0,259; SNIP 2025 = 0,477), Directory of Open Access Journals (DOAJ), INSPEC, EBSCO, ProQuest, Ulrich's Periodicals Directory, BazTech, Index Copernicus, Google Scholar y la lista de revistas puntuadas del Ministerio de Ciencia y Educación Superior de Polonia.
+3. **Acceso abierto, datos y política de IA:** acceso abierto bajo CC BY 4.0 sin cargos de procesamiento de artículos; las instrucciones «encourage [authors] to make the data and code underlying their results publicly available and to indicate in the article where they can be accessed», criterio ya satisfecho por el repositorio reproducible con datos crudos, hashes y manifiesto; además, desde el 1 de diciembre de 2026 todo manuscrito debe incluir una *Declaration of Generative AI Use*, exigencia cubierta por `B8_declaracion_IA.md`.
+
+## Ajustes concretos para adaptar el manuscrito a la revista
+
+1. **Anonimizar para doble ciego:** eliminar del texto del artículo el nombre, el código `P26-221095A`, la referencia al curso `SIS233` y las rutas absolutas locales `D:\UNA PUNO\...`, reemplazándolas por rutas relativas (`datos/crudos/`, `evidencias/`); conservar la identificación del estudiante únicamente en la ficha del entregable y en la carta de presentación separada.
+2. **Formato y figuras:** migrar el cuerpo a la plantilla LaTeX de JTIT, mantener el resumen de 150–300 palabras sin ecuaciones ni citas (el de `B8_resumen_abstract.md` tiene 237 palabras), ordenar las cinco palabras clave alfabéticamente y conservar las figuras a 300 dpi (`B6_generar_figuras.py` ya guarda `B6_fig1.png` y `B6_fig2.png` a 300 dpi, cumpliendo el mínimo de 300 dpi para imágenes de mapa de bits).
+3. **Declaraciones obligatorias:** incorporar literalmente la *Declaration of Generative AI Use* de `B8_declaracion_IA.md`, añadir la sección de financiamiento («sin financiamiento externo») y declarar la disponibilidad de datos y código bajo CC BY 4.0 (datos) y MIT (código) con el identificador `SIS233-2026-P26-221095A-v1.0` adaptado a un DOI o repositorio público antes del envío.

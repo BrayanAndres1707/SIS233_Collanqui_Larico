@@ -1,0 +1,141 @@
+Skip to main content
+Skip to main navigation menu
+Skip to site footer
+HOME ABOUT  CURRENT ISSUE ARCHIVES POLICIES  ANNOUNCEMENTS SUBMISSION SPECIAL ISSUES
+ SEARCH
+REGISTER LOGIN
+HOME / About the Journal
+About the Journal
+
+The Journal of Telecommunications and Information Technology (JTIT) is a peer-reviewed, open access quarterly published since 2000 by the National Institute of Telecommunications – State Research Institute in Warsaw, Poland. It publishes original research on telecommunications and information technology, with a focus on experimental results that advance scientific and technological knowledge.
+
+AIMS AND SCOPE
+
+JTIT welcomes papers from all areas of wired and wireless telecommunications, including, but not limited to:
+
+•       modulation and signal design, coding and communication theory; 
+
+•       wireless, optical and photonic communications;  
+
+•       transmission systems, systems and network architecture, communication system components;
+
+•       network management, protocols, software and middleware, quality of service; 
+
+•       network and information security; 
+
+•       image and signal processing, voice communications devices; 
+
+•       information technology related to the above areas.
+
+Papers should have the potential to advance the technological base of telecommunications and information technology.
+
+TYPES OF CONTRIBUTIONS
+
+•       Research articles – original research, subject to double-blind peer review.
+
+•       Review and tutorial papers – comprehensive surveys of selected topics; peer-reviewed.
+
+•       White Papers – technical analyses and position papers; not externally peer-reviewed.
+
+•       Editorials – editorials and prefaces to issues; not externally peer-reviewed.
+
+PUBLICATION MODEL
+
+JTIT publishes four issues a year. Accepted articles are first made available online as Early Access articles and are subsequently assigned to a regular issue. All articles are published under the Creative Commons Attribution 4.0 (CC BY 4.0) license, and there are no submission or article processing charges.
+
+The Journal is run by a permanent Editorial Office with full-time professional editors, supported by the Editor-in-Chief and an international Editorial Advisory Board.
+
+INDEXING
+
+JTIT is indexed and abstracted in: Scopus, Directory of Open Access Journals (DOAJ), INSPEC, EBSCO, ProQuest, Ulrich’s Periodicals Directory, BazTech, Index Copernicus, Google Scholar, and Polish Ministry of Science and Higher Education – list of scored scientific journals (see Archiving and indexing).
+
+FUNDING
+
+Publication costs are covered by the National Institute of Telecommunications from its statutory subsidy from the Ministry of Science and Higher Education. The Journal has also received financial support from the Polish Ministry of Science and Higher Education (see Sponsors).
+
+EARLY ACCESS ARTICLES
+Minimizing the Number of Perturbed Elements for Null Steering in Frequency-invariant Arrays
+Magdy A. Abdelhay
+ PDF
+Lightweight Automatic Modulation Classification by Combining Characteristic Function Distances and Trigonometric Reconstruction in a Generating-element Space
+Serhii V. Zabolotnii, Anatolii V. Chepynoha, Serhii V. Salypa
+ PDF
+Budgeted Twin Synchronization over V2X Uplinks for Electric Vehicle Routing
+Abdelkader Kaddour, Lamri Sayad
+ PDF
+A Convolutional Autoencoder-based Joint Source Channel Coding Framework for Short Packet URLLC Delivery
+Deb Sunder Swami, Saurav Gupta, Debarni Sarkar, Pradeep Kumar Rathore, Satyendra Singh Yadav
+ PDF
+Pareto-optimized Content-hierarchical Adaptive Reinforcement Learning for QoE-driven Short-form Video Streaming
+Pham Nhat Quang, Nguyen Cong Binh, Mai Nam Le, Viet Hung Nguyen
+ PDF
+Performance Analysis of Double Reconfigurable Intelligent Surface Communication Systems
+Omar Abu Ella
+ PDF
+Gateway-level Early Warning of LoRaWAN Link Degradation Using LoED Measurements
+Esma Fazilet Karagülle, Faruk Baturalp Günay, Esra Odabaş Yıldırım
+ PDF
+Failover Scheme for Multicontroller SDN with Failure Detection Method Based on Distributed Switch Decision
+Ryan Lingga Wicaksono, Maman Abdurohman, Hilal Nuha
+ PDF
+Data-driven Nonlinear System Identification Under Bounded Noise Using Kernel Learning-based Ellipsoidal Set-membership
+Hasna El Maizi, Mathieu Pouliquen, Rachid Fateh, Miloud Frikel, Said Safi
+ PDF
+CSMA/CA Scheme Analysis: Case of One Node with Explicitly Predominant Network Load
+Andrii Abziatov, Winfried Auzinger, Ivanna Dronyuk, Kvitoslava Obelovska, Roksolyana Stolyarchuk
+ PDF
+An Entropy-based COPRAS Decision Framework under q-ROF Environment for Industry 4.0 Technology Selection
+Sandeep Kumar Gautam, Neeraj Gandotra, Namita Saini
+ PDF
+CALL FOR PAPERS
+
+Contribute your latest findings to ModSimDC Special Issue.
+Check our Call for Papers to submit.
+
+INFORMATION
+For Readers
+For Authors
+For Librarians
+INDEXING
+
+The JTIT is indexed and abstracted by the following:
+
+Directory of Open Access Journals (DOAJ)
+Scopus: CiteScore 2025 2.7, SJR 2025 0.259, SNIP 2025 0.477
+Google Scholar
+INSPEC
+EBSCO Applied Science & Technology Source Ultimate
+Ulrich’s Periodicals Directory
+ProQuest
+BazTech
+Digital Library of the National Institute of Telecommunications
+Index Copernicus
+Ministry of Science and Higher Education – list of scored scientific journals
+TOP CITED
+
+Most cited (2021–2026)
+• Multimodal Sarcasm Detection via Hybrid Classifier with Optimistic Logic
+• Deep Learning-Powered Beamforming for 5G Massive MIMO Systems
+• Analyzing Performance of THz Band Graphene-Based MIMO Antenna for 6G Applications
+• Linear and Planar Array Pattern Nulling via Compressed Sensing
+• Enhancing Phishing Detection in Cloud Environments Using RNN-LSTM in a Deep Learning Framework
+Source: Crossref, updated November 2026
+
+ 
+
+MOST READ IN 90 DAYS
+WannaCry Ransomware: Analysis of Infection, Persistence, Recovery Prevention and Propagation Mechanisms  1335
+Budgeted Twin Synchronization over V2X Uplinks for Electric Vehicle Routing  1208
+Data-driven Nonlinear System Identification Under Bounded Noise Using Kernel Learning-based Ellipsoidal Set-membership  992
+Machine Learning-based Automatic Modulation Classification for 5G-Advanced and 6G Waveforms: Robust Identification Under Realistic Channel Impairments  973
+Explainable Network Traffic Classification Using XGBoost and SHAP: Interpreting Feature Contributions Across Traffic Classes  942
+
+The Journal of Telecommunications and Information Technology e-ISSN 1899-8852 (print ISSN 1509-4553, discontinued in 2020) has been published, since 2000, by the National Institute of Telecommunications – State Research Institute - a research and development institution focusing on telecommunications and information technologies.
+
+We use cookies
+
+We may place these for analysis of our visitor data, to improve our website, show personalised content and to give you a great website experience. For more information about the cookies we use open the settings.
+
+Accept all
+Deny
+No, adjust

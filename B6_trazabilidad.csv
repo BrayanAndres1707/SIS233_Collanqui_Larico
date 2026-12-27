@@ -1,0 +1,6 @@
+figura,script,dato_procesado,dato_crudo,sha256_crudo,metrica
+B6_fig1.png,B6_generar_figuras.py,B5_resultados.csv,datos/crudos/main/all.jsonl,4c7d724bc1bc963d046a9779de2430063b3b9572b903a31e40cffeb6783c504e,exposicion_observador y latencia_ms con IC95 bootstrap por bloque
+B6_fig1.png,B6_generar_figuras.py,datos/procesados/tidy_mensajes.csv,datos/crudos/main/all.jsonl,4c7d724bc1bc963d046a9779de2430063b3b9572b903a31e40cffeb6783c504e,agregacion de 12000 mensajes a medias por bloque
+B6_fig1.png,B6_generar_figuras.py,datos/procesados/bloques_brutos.csv,datos/crudos/main/blocks.jsonl,ebf8633cc2ead397468668f98aba84add327963cc5ef4aebdc0b9bf7065d5332,30 bloques x 4 escenarios y orden de ejecucion
+B6_fig2.png,B6_generar_figuras.py,datos/procesados/tidy_mensajes.csv,datos/crudos/main/all.jsonl,4c7d724bc1bc963d046a9779de2430063b3b9572b903a31e40cffeb6783c504e,distribucion de latency_ms y overhead_bytes
+B6_fig2.png,B6_generar_figuras.py,datos/procesados/tidy_mensajes.csv,datos/crudos/main/config.json,7c16cabab550539e69e0ab85702203253d5e2498e45ac563c0969588404a7c82,semilla 20261020 y configuracion TLS/AES-256-GCM

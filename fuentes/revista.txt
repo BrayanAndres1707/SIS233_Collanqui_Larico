@@ -1,0 +1,245 @@
+Skip to main content
+Skip to main navigation menu
+Skip to site footer
+HOME ABOUT  CURRENT ISSUE ARCHIVES POLICIES  ANNOUNCEMENTS SUBMISSION SPECIAL ISSUES
+ SEARCH
+REGISTER LOGIN
+HOME / Submissions
+Submissions
+Login or Register to make a submission.
+AUTHOR GUIDELINES
+
+The Journal of Telecommunications and Information Technology (JTIT) has been published quarterly since 2000. It publishes original contributions on a wide range of topics related to telecommunications and information technology, with a focus on experimental research results that advance scientific and technological knowledge. All research articles are peer-reviewed.
+
+JTIT publishes research results that advance the current state of knowledge or add to the understanding of problems concerning modulation, signal design, wireless communications, optical communications, photonic systems, voice communications devices, image and signal processing, transmission systems, network architecture, coding and communication theory, as well as broadly understood information technology. We welcome submissions from authors of diverse backgrounds and from all regions of the world.
+
+MANUSCRIPT PREPARATION
+
+LaTeX files are preferred, and the Editorial Office provides style templates that should be used when preparing the manuscript. Microsoft Word and PDF files are also accepted.
+
+Download a sample article and the LaTeX template (ZIP archive). The template is compatible with MiKTeX and Overleaf, and the sample article contains useful snippets that will facilitate the preparation of the manuscript. No Word template is available; authors using Word should follow the layout of articles previously published in JTIT.
+
+Manuscripts are submitted through the online submission system. Both the full version and an anonymized version of the manuscript (with all information identifying the authors removed) must be submitted as PDF files for double-blind review.
+
+A typical article is about 10 pages long (approximately 6,000 words) and must include the following elements:
+
+•       Authors’ names and affiliations – for each author: name and surname, academic title, position held, ORCID iD, e-mail address (preferably in the university or institutional domain), name of the faculty and university (or other institution), and a link to the institution’s website.
+
+•       Abstract of 150–300 words, stating the problem, the assumptions and the methodology, and outlining the results and their significance. The abstract must not include mathematical equations or bibliographic references.
+
+•       Keywords – up to five keywords or phrases describing the content of the article, in alphabetical order and separated by commas.
+
+•       Body of the article, structured as follows: introduction, related work, research conducted, conclusions, acknowledgments, declaration of conflicting interests, declaration of generative AI use, author contributions (for manuscripts with two or more authors), and references.
+
+FIGURES, TABLES AND PHOTOGRAPHS
+
+Together with the manuscript, authors should submit the graphic files in the highest available resolution (at least 300 dpi for bitmap images). Bitmap (JPG, PNG) and vector (CDR, SVG, PS, PDF) formats are accepted. Figures prepared in LaTeX (e.g. TikZ) may be submitted as source files.
+
+FUNDING
+
+Authors should include an Acknowledgments section stating the source(s) of funding that supported the research and/or the publication of the article, including the name of the funding institution or programme and the grant or project number. If no external funding was received, this should be stated.
+
+DECLARATION OF GENERATIVE AI USE
+
+Starting December 1, 2026, every manuscript submitted to JTIT must include a completed Declaration of Generative AI Use, also when no AI tools were used. Authors either state that no generative AI tools were used, or name the tools used, the purpose of their use and the parts of the manuscript concerned. Manuscripts under consideration on that date must include the declaration in their revised or final version.
+
+A template is available here (ZIP: LaTeX, Word, PDF and TXT versions). The JTIT LaTeX template already contains the declaration; authors using Word or other templates should copy it from the package into their manuscript.
+
+The use of generative AI tools is permitted, but AI tools cannot be listed as authors, and authors remain fully responsible for the accuracy, originality and integrity of the manuscript. Manuscripts without the declaration are returned to the authors without assessment. An inaccurate or incomplete declaration is grounds for rejection. Articles submitted before December 1, 2026 followed the policy in force at the time of their submission.
+
+AUTHOR CONTRIBUTIONS
+
+Starting January 1, 2027, every manuscript with two or more authors submitted to JTIT must include an Author Contributions statement based on the CRediT taxonomy (https://credit.niso.org), placed after the Declaration of Generative AI Use and before the References. Each listed author must have made a substantial contribution described by at least one CRediT role and must have approved the final version of the manuscript. Holding a position, heading a department or institution, or providing general support does not by itself justify authorship; such contributions should be acknowledged in the Acknowledgments. AI tools cannot be listed as authors or assigned contributor roles. Manuscripts without the statement are returned to the authors without assessment. Manuscripts under consideration on that date must include the statement in their revised or final version. Templates are available here.
+
+RESEARCH ETHICS AND DATA
+
+Research involving human participants or animals must have been approved by an appropriate ethics committee, and this approval must be stated in the article. Authors are encouraged to make the data and code underlying their results publicly available and to indicate in the article where they can be accessed.
+
+REFERENCES
+
+Reference examples for the four main types of sources – conference papers, books, journal articles and online sources – are given below. For each item, a DOI or a link to the full text of the cited work should be provided where available.
+
+[1] R.K. Meyers and A.H. Desoky, “An Implementation of the Blowfish Cryptosystem”, 2008 IEEE International Symposium on Signal Processing and Information Technology, 2008 (https://doi.org/10.1109/ISSPIT.2008.4775664).
+
+[2] C.A. Balanis, Antenna Theory: Analysis and Design, 4th ed., John Wiley & Sons, Newark, 2016 (ISBN: 9781118642061).
+
+[3] C. Shorten and T.M. Khoshgoftaar, “A Survey on Image Data Augmentation for Deep Learning”, Journal of Big Data, vol. 6, no. 1, pp. 1–48, 2019 (https://doi.org/10.1186/s40537-019-0197-0).
+
+[4] S. Wong et al., “Traffic Forecasting Using Vehicle-to-vehicle Communication”, 3rd Annual Conference on Learning for Dynamics and Control, pp. 917–929, 2021 (https://arxiv.org/pdf/2104.05528).
+
+[5] 3GPP, “5G; NR; Overall Description; Stage-2”, ETSI TS 138 300 V18.6.0 [Online]. Available: https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.06.00_60/ts_138300v180600p.pdf (accessed: 10.10.2026).
+
+REVIEW PROCESS
+
+After submission, the manuscript is first checked by the Journal Editor for completeness and compliance with the formal requirements; authors may be asked to correct any deficiencies. The Editor-in-Chief then decides whether to send the manuscript for peer review or to reject it without review (desk rejection).
+
+The review process usually takes a few months, depending on the topic of the manuscript. The reviews are then sent to the authors, who normally have two weeks to revise the manuscript. The revised manuscript may be returned to the reviewers for re-evaluation, which takes approximately two more weeks. If the reviews are inconsistent, or if further corrections or an additional round of review are needed, the process may be extended by a month or more. Details are given on the Peer review process page.
+
+PUBLICATION DATES
+
+Since issue 3/2026, the article page shows the dates on which each article was submitted, accepted and published, and the header of the PDF file shows the dates of submission and acceptance. These dates are provided for transparency, and to help authors estimate the time from submission to publication.
+
+The dates are defined as follows:
+
+Submitted – the date on which the manuscript was submitted to the Journal;
+Accepted – the date on which the manuscript was accepted for publication after peer review;
+Published – the date on which the article was published online.
+
+In November 2026, the presentation of these dates in the PDF files of issue 3/2026 was standardized to match the information shown on the article pages. This was a technical change only: the content of the articles, their DOIs and their publication dates remained unchanged.
+
+EDITORIAL WORK
+
+Accepted manuscripts are copyedited and typeset by the Editorial Office. Before publication, the corresponding author receives the copyedited version for approval.
+
+LICENSING AND REQUIRED DECLARATIONS
+
+Manuscripts submitted to JTIT must not have been published, or be under consideration for publication, elsewhere (see Preprints below). When submitting the manuscript, all authors sign a License Agreement granting the National Institute of Telecommunications an exclusive license to use the article; the license takes effect when the article is accepted for publication. Authors retain the copyright, and the article is published under the Creative Commons Attribution 4.0 International (CC BY 4.0) license (see the Copyright Notice below and the Open Access Policy).
+
+The following documents must be signed by all authors and submitted as PDF files together with the manuscript:
+
+•       License Agreement – hand-signed and scanned;
+
+•       Ghostwriting Declaration – a declaration that the paper was written without undisclosed contributions of third parties, that all contributions of other persons, sources of funding and required permissions are indicated in the article, that all figures are the property of the authors or are properly credited, and that the use of generative AI tools is described in the Declaration of Generative AI Use included in the manuscript;
+
+•       Declaration of Conflicting Interests – if a conflict of interest exists, it must also be described in the article, in a separate section before the references, under the heading “Declaration of Conflicting Interests” (see Editorial policies).
+
+For convenience, all required documents are also available as a single file.
+
+PUBLICATION FEES
+
+JTIT is an open access journal. There are no submission charges or article processing charges (APCs), and all published articles are freely available.
+
+PREPRINTS
+
+Manuscripts previously posted as preprints on a non-commercial server (such as arXiv) or in an institutional repository may be submitted to JTIT. This is not considered prior publication; however, authors should inform the Journal about the preprint when submitting the manuscript.
+
+SUBMISSION PREPARATION CHECKLIST
+
+•       The topic of the article is consistent with the scope of the Journal.
+
+•       The article has been prepared in accordance with the Author Guidelines.
+
+•       The article has been proofread by a competent person to ensure correct English.
+
+•       Five PDF files are ready for submission: the full article, its anonymized version, the Declaration of Conflicting Interests, the License Agreement and the Ghostwriting Declaration, signed by all authors. 
+
+•       The article has not been published elsewhere and is not under consideration by another journal (except for preprints, as described in the Author Guidelines).
+
+•       The authors undertake not to submit the article to another journal or publisher until they have been informed of its rejection or, if it is accepted, until its publication in JTIT.
+
+•       The manuscript includes a completed Declaration of Generative AI Use (also if no AI tools were used).
+
+•       Manuscripts with two or more authors include an Author Contributions statement based on the CRediT taxonomy.
+
+COPYRIGHT NOTICE
+
+Authors who publish in JTIT agree to the following terms:
+
+•       Authors retain the copyright in their work and grant the National Institute of Telecommunications an exclusive license to publish the article, as specified in the License Agreement.
+
+•       The article is published under the Creative Commons Attribution 4.0 International (CC BY 4.0) license, which allows others to share and adapt the work, provided that the authors and the original publication in JTIT are properly credited.
+
+•       Authors are responsible for obtaining permission from the copyright holders to reproduce any copyright-protected material, such as figures or tables.
+
+PRIVACY STATEMENT
+
+The controller of personal data processed through this website is the National Institute of Telecommunications – State Research Institute, 1 Szachowa Street, 04-894 Warsaw, Poland. Personal data are processed in accordance with applicable data protection law, including the General Data Protection Regulation (GDPR).
+
+Data we collect. Reading the Journal does not require registration. A user account is needed to submit a manuscript, review for the Journal or receive notifications. During registration, we ask for personal details such as your name, e-mail address, affiliation, country, postal address, academic degree, position within your institution, ORCID iD and research interests.
+
+Purposes and legal basis. We use these data to manage the editorial process (submission, peer review, editing and publication), to perform the publication agreement with authors, and to communicate with you about your submissions, reviews or account. We may also use them to prevent fraud and to establish, exercise or defend legal claims. If you choose to receive notifications about new issues, we use your e-mail address for that purpose; you can switch notifications off at any time in your profile.
+
+Published data. The names, affiliations, e-mail addresses and ORCID iDs of authors are published in the article. Names, affiliations and ORCID iDs are also included in the article metadata shared with Crossref, indexing databases and archiving services. Reviewers’ identities are not disclosed.
+
+Cookies. This website uses only cookies that are necessary for its proper functioning, such as session and login cookies. We do not use analytical, advertising or marketing cookies.
+
+Data security and retention. We apply appropriate technical and organizational measures to protect personal data against unauthorized access, loss or alteration. Account data are kept while the account is active. If you ask us to delete your account, your personal data will be deleted, except for data that form part of published articles and the editorial record of those publications, which are retained as part of the permanent scholarly record.
+
+Your rights. You may access and update your data in your user profile at any time. You also have the right to request access to, rectification or erasure of your personal data, to restrict or object to their processing, and to lodge a complaint with the President of the Personal Data Protection Office (UODO). For further information and contact details of the Data Protection Officer, see information on personal data processing at the National Institute of Telecommunications.
+
+EARLY ACCESS ARTICLES
+Minimizing the Number of Perturbed Elements for Null Steering in Frequency-invariant Arrays
+Magdy A. Abdelhay
+ PDF
+Lightweight Automatic Modulation Classification by Combining Characteristic Function Distances and Trigonometric Reconstruction in a Generating-element Space
+Serhii V. Zabolotnii, Anatolii V. Chepynoha, Serhii V. Salypa
+ PDF
+Budgeted Twin Synchronization over V2X Uplinks for Electric Vehicle Routing
+Abdelkader Kaddour, Lamri Sayad
+ PDF
+A Convolutional Autoencoder-based Joint Source Channel Coding Framework for Short Packet URLLC Delivery
+Deb Sunder Swami, Saurav Gupta, Debarni Sarkar, Pradeep Kumar Rathore, Satyendra Singh Yadav
+ PDF
+Pareto-optimized Content-hierarchical Adaptive Reinforcement Learning for QoE-driven Short-form Video Streaming
+Pham Nhat Quang, Nguyen Cong Binh, Mai Nam Le, Viet Hung Nguyen
+ PDF
+Performance Analysis of Double Reconfigurable Intelligent Surface Communication Systems
+Omar Abu Ella
+ PDF
+Gateway-level Early Warning of LoRaWAN Link Degradation Using LoED Measurements
+Esma Fazilet Karagülle, Faruk Baturalp Günay, Esra Odabaş Yıldırım
+ PDF
+Failover Scheme for Multicontroller SDN with Failure Detection Method Based on Distributed Switch Decision
+Ryan Lingga Wicaksono, Maman Abdurohman, Hilal Nuha
+ PDF
+Data-driven Nonlinear System Identification Under Bounded Noise Using Kernel Learning-based Ellipsoidal Set-membership
+Hasna El Maizi, Mathieu Pouliquen, Rachid Fateh, Miloud Frikel, Said Safi
+ PDF
+CSMA/CA Scheme Analysis: Case of One Node with Explicitly Predominant Network Load
+Andrii Abziatov, Winfried Auzinger, Ivanna Dronyuk, Kvitoslava Obelovska, Roksolyana Stolyarchuk
+ PDF
+An Entropy-based COPRAS Decision Framework under q-ROF Environment for Industry 4.0 Technology Selection
+Sandeep Kumar Gautam, Neeraj Gandotra, Namita Saini
+ PDF
+CALL FOR PAPERS
+
+Contribute your latest findings to ModSimDC Special Issue.
+Check our Call for Papers to submit.
+
+INFORMATION
+For Readers
+For Authors
+For Librarians
+INDEXING
+
+The JTIT is indexed and abstracted by the following:
+
+Directory of Open Access Journals (DOAJ)
+Scopus: CiteScore 2025 2.7, SJR 2025 0.259, SNIP 2025 0.477
+Google Scholar
+INSPEC
+EBSCO Applied Science & Technology Source Ultimate
+Ulrich’s Periodicals Directory
+ProQuest
+BazTech
+Digital Library of the National Institute of Telecommunications
+Index Copernicus
+Ministry of Science and Higher Education – list of scored scientific journals
+TOP CITED
+
+Most cited (2021–2026)
+• Multimodal Sarcasm Detection via Hybrid Classifier with Optimistic Logic
+• Deep Learning-Powered Beamforming for 5G Massive MIMO Systems
+• Analyzing Performance of THz Band Graphene-Based MIMO Antenna for 6G Applications
+• Linear and Planar Array Pattern Nulling via Compressed Sensing
+• Enhancing Phishing Detection in Cloud Environments Using RNN-LSTM in a Deep Learning Framework
+Source: Crossref, updated November 2026
+
+ 
+
+MOST READ IN 90 DAYS
+WannaCry Ransomware: Analysis of Infection, Persistence, Recovery Prevention and Propagation Mechanisms  1335
+Budgeted Twin Synchronization over V2X Uplinks for Electric Vehicle Routing  1208
+Data-driven Nonlinear System Identification Under Bounded Noise Using Kernel Learning-based Ellipsoidal Set-membership  992
+Machine Learning-based Automatic Modulation Classification for 5G-Advanced and 6G Waveforms: Robust Identification Under Realistic Channel Impairments  973
+Explainable Network Traffic Classification Using XGBoost and SHAP: Interpreting Feature Contributions Across Traffic Classes  942
+
+The Journal of Telecommunications and Information Technology e-ISSN 1899-8852 (print ISSN 1509-4553, discontinued in 2020) has been published, since 2000, by the National Institute of Telecommunications – State Research Institute - a research and development institution focusing on telecommunications and information technologies.
+
+We use cookies
+
+We may place these for analysis of our visitor data, to improve our website, show personalised content and to give you a great website experience. For more information about the cookies we use open the settings.
+
+Accept all
+Deny
+No, adjust

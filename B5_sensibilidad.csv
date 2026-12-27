@@ -1,0 +1,21 @@
+analisis,decision,metrica,escenario_o_politica,estimacion,unidad,ic95_inf,ic95_sup,estadistico,p,tamano_efecto,cambia_conclusion,registros,nota
+depuracion_alternativa,excluir desajuste_topico_tipo,exposicion_observador,E0,1.0,indice_0_1,1.0,1.0,90.0,2.19057e-19,1.0,no,2663,
+depuracion_alternativa,excluir desajuste_topico_tipo,latencia_ms,E0,10.593371,ms,9.40786,11.749012,,,,no,2663,
+depuracion_alternativa,excluir desajuste_topico_tipo,exposicion_observador,E1,0.1,indice_0_1,0.1,0.1,90.0,2.19057e-19,1.0,no,2663,
+depuracion_alternativa,excluir desajuste_topico_tipo,latencia_ms,E1,10.35828,ms,9.137722,11.63973,,,,no,2663,
+depuracion_alternativa,excluir desajuste_topico_tipo,exposicion_observador,E2,0.65,indice_0_1,0.65,0.65,90.0,2.19057e-19,1.0,no,2663,
+depuracion_alternativa,excluir desajuste_topico_tipo,latencia_ms,E2,10.703691,ms,9.61182,11.791307,,,,no,2663,
+depuracion_alternativa,excluir desajuste_topico_tipo,exposicion_observador,E3,0.178519,indice_0_1,0.176548,0.180534,90.0,2.19057e-19,1.0,no,2663,
+depuracion_alternativa,excluir desajuste_topico_tipo,latencia_ms,E3,10.040333,ms,8.913181,11.211833,,,,no,2663,
+politicas_E3,P1/P2/P3/P4 con semilla 20261020,exposicion_observador,P1,0.19,indice_0_1,0.19,0.19,81.409556,1.52988e-17,0.904551,no,3000,
+politicas_E3,P1/P2/P3/P4 con semilla 20261020,exposicion_observador,P2,0.184867,indice_0_1,0.183133,0.1866,81.409556,1.52988e-17,0.904551,no,3000,
+politicas_E3,P1/P2/P3/P4 con semilla 20261020,exposicion_observador,P3,0.177067,indice_0_1,0.1756,0.178533,81.409556,1.52988e-17,0.904551,no,3000,
+politicas_E3,P1/P2/P3/P4 con semilla 20261020,exposicion_observador,P4,0.32615,indice_0_1,0.324167,0.328136,81.409556,1.52988e-17,0.904551,no,3000,
+politicas_E3,P1/P2/P3/P4 con semilla 20261020,latencia_ms,P1,13.260951,ms,12.491078,13.97764,0.52,0.914476,0.005778,no,3000,
+politicas_E3,P1/P2/P3/P4 con semilla 20261020,latencia_ms,P2,13.306207,ms,12.637101,13.923025,0.52,0.914476,0.005778,no,3000,
+politicas_E3,P1/P2/P3/P4 con semilla 20261020,latencia_ms,P3,13.235024,ms,12.449384,13.938692,0.52,0.914476,0.005778,no,3000,
+politicas_E3,P1/P2/P3/P4 con semilla 20261020,latencia_ms,P4,13.29607,ms,12.612058,13.949669,0.52,0.914476,0.005778,no,3000,
+politicas_E3_detalle,P1/P2/P3/P4,sobrecarga_y_cobertura,P1,72.424,bytes,72.360333,72.487025,,,,no,3000,exposicion_broker=0.475; tls=55.0 %; carga_cifrada=75.0 %
+politicas_E3_detalle,P1/P2/P3/P4,sobrecarga_y_cobertura,P2,73.01,bytes,72.773308,73.254008,,,,no,3000,exposicion_broker=0.474533; tls=57.5667 %; carga_cifrada=75.0667 %
+politicas_E3_detalle,P1/P2/P3/P4,sobrecarga_y_cobertura,P3,73.878667,bytes,73.687333,74.061675,,,,no,3000,exposicion_broker=0.4743; tls=61.4667 %; carga_cifrada=75.1 %
+politicas_E3_detalle,P1/P2/P3/P4,sobrecarga_y_cobertura,P4,60.125333,bytes,59.899583,60.348375,,,,no,3000,exposicion_broker=0.744033; tls=55.0 %; carga_cifrada=36.5667 %
