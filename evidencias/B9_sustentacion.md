@@ -27,4 +27,4 @@ Como pendientes honestos declaro que `rss_kb` no fue instrumentado, por lo que n
 
 ## Cierre y pendientes
 
-Los ocho eslabones derivados de la CTA se documentan en `B9_autoevaluacion_CTA.csv` con estado honesto: seis íntegros y dos parciales, uno por la ausencia de medición de memoria y de DOI externo, y otro por la ausencia de campaña física y de publicación/repositorio remoto. El entregable no afirma más de lo que sus crudos y scripts permiten reproducir.
+Los ocho eslabones derivados de la CTA se documentan en `B9_autoevaluacion_CTA.csv` con estado honesto: seis íntegros y dos parciales, uno por la ausencia de medición de memoria y de DOI externo, y otro por la ausencia de campaña física y de DOI público, aunque el repositorio remoto privado ya está publicado en `https://github.com/BrayanAndres1707/SIS233_Collanqui_Larico`. El entregable no afirma más de lo que sus crudos y scripts permiten reproducir.

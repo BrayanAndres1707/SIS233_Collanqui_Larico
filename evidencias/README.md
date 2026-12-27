@@ -38,7 +38,7 @@ python -m venv .venv
 .venv/Scripts/python -I evidencias/manifest.py evidencias --check
 ```
 
-En Linux/macOS sustituir `.venv/Scripts/python` por `.venv/bin/python`. `reproducir.py` regenera todos los derivados desde `datos/crudos/` sin modificar los crudos; `manifest.py` calcula o comprueba el SHA-256 de todos los archivos excepto `MANIFEST_SHA256.txt`. La verificación en un clon limpio se documenta en `B4_ejecucion_limpia.md` y el paquete portátil se distribuye como `analisis.bundle`.
+En Linux/macOS sustituir `.venv/Scripts/python` por `.venv/bin/python`. `reproducir.py` regenera todos los derivados desde `datos/crudos/` sin modificar los crudos; `manifest.py` calcula o comprueba el SHA-256 de todos los archivos excepto `MANIFEST_SHA256.txt`. La verificación en un clon limpio se documenta en `B4_ejecucion_limpia.md` y el paquete portátil se distribuye como `analisis.bundle`. Repositorio remoto privado: `https://github.com/BrayanAndres1707/SIS233_Collanqui_Larico`.
 
 ## Resultados y pendientes
 
