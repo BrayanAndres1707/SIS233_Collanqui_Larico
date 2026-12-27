@@ -15,7 +15,7 @@ PROC = E / "datos" / "procesados"
 SEED = 20261020
 ITER = 2000
 FECHA = "2026-12-27"
-COMMIT = "ver B4_ejecucion_limpia.md"
+COMMIT = "ebecebc7c9672d01c7ffecac76c0325aaad95f13"
 
 
 def load_jsonl(p):
