@@ -16,14 +16,15 @@ evidencias/
 ├── datos/procesados/{tidy_mensajes,tidy_sensibilidad,tamper_tidy,bloques_brutos}.csv
 ├── B1_*.{csv,md,png}          matriz, bitácora, estado del arte, verificación en vivo
 ├── fuentes/                   capturas, JSON y texto de las verificaciones
-├── B2_*.{csv,md}              diccionario (36 variables), validez, ficha FAIR
+├── B2_*.{csv,md}              diccionario (71 filas), validez, ficha FAIR
 ├── B3_*.{txt,md}              hashes SHA-256, ficha de recolección, protección de datos
-├── B4_*.{md,csv}              diseño, ejecución limpia, resultados brutos por bloque
-├── B5_*.{py,csv}              preparación, bitácora, resultados y sensibilidad
+├── B4_*.{md,csv}              diseño, ejecución limpia, resultados brutos por bloque (18 columnas)
+├── B5_*.{py,csv}              preparación, bitácora, supuestos, resultados y sensibilidad
 ├── B6_*.{py,png,md,csv}       figuras a 300 dpi, interpretación y trazabilidad
 ├── B7_*.{csv,md}              matriz objetivo-hallazgo, discusión y conclusiones
-├── B8_*.{md}                  resumen/abstract, revista objetivo, métodos, declaración de IA
-└── B9_*.{csv,md}              autoevaluación CTA y guion de sustentación
+├── B8_*.{md}                  resumen/abstract, revista objetivo, métodos (263 palabras), declaración de IA
+├── B9_*.{csv,md}              autoevaluación CTA y guion de sustentación
+└── B10_declaracion_integridad.md  declaración de integridad con firma manual pendiente
 ```
 
 ## Ejecución en entorno limpio
@@ -42,7 +43,7 @@ En Linux/macOS sustituir `.venv/Scripts/python` por `.venv/bin/python`. `reprodu
 
 ## Resultados y pendientes
 
-E3 reduce la exposición al observador de 1,000 a 0,177067 (82,29 %; IC 95 % 0,1756–0,1785) con latencia 10,046163 ms frente a 10,558198 ms de E0 (Friedman p = 0,328628) y detección 30/30 de alteraciones. Pendientes declarados: `rss_kb` no instrumentado (nulo en 12 000/12 000), sin campaña física definitiva con ESP32 ni tráfico WAN, y sin publicación ni repositorio remoto; ver `B2_validez_confiabilidad.md`, `B7_discusion_conclusiones.md` y `B9_autoevaluacion_CTA.csv`.
+E3 reduce la exposición al observador de 1,000 a 0,177067 (82,29 %; IC 95 % 0,1756–0,1785) con latencia 10,046163 ms frente a 10,558198 ms de E0 (Friedman p = 0,328628) y detección 30/30 de alteraciones. Pendientes declarados: `rss_kb` instrumentado en `src/hybridmqtt/metrics.py:64-82` pero nulo en 12 000/12 000 por fallo de `GetProcessMemoryInfo` en Windows, sin campaña física definitiva con ESP32 ni tráfico WAN, y sin publicación académica; el repositorio remoto privado ya existe. Uso sustantivo de IA declarado en `B8_declaracion_IA.md`; integridad en `B10_declaracion_integridad.md`. Ver `B2_validez_confiabilidad.md`, `B7_discusion_conclusiones.md` y `B9_autoevaluacion_CTA.csv`.
 
 ## Licencia
 

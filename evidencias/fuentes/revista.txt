@@ -229,10 +229,10 @@ Source: Crossref, updated November 2026
 
 MOST READ IN 90 DAYS
 WannaCry Ransomware: Analysis of Infection, Persistence, Recovery Prevention and Propagation Mechanisms  1335
-Budgeted Twin Synchronization over V2X Uplinks for Electric Vehicle Routing  1208
-Data-driven Nonlinear System Identification Under Bounded Noise Using Kernel Learning-based Ellipsoidal Set-membership  992
-Machine Learning-based Automatic Modulation Classification for 5G-Advanced and 6G Waveforms: Robust Identification Under Realistic Channel Impairments  973
-Explainable Network Traffic Classification Using XGBoost and SHAP: Interpreting Feature Contributions Across Traffic Classes  942
+Budgeted Twin Synchronization over V2X Uplinks for Electric Vehicle Routing  1228
+Data-driven Nonlinear System Identification Under Bounded Noise Using Kernel Learning-based Ellipsoidal Set-membership  1015
+Machine Learning-based Automatic Modulation Classification for 5G-Advanced and 6G Waveforms: Robust Identification Under Realistic Channel Impairments  990
+Explainable Network Traffic Classification Using XGBoost and SHAP: Interpreting Feature Contributions Across Traffic Classes  969
 
 The Journal of Telecommunications and Information Technology e-ISSN 1899-8852 (print ISSN 1509-4553, discontinued in 2020) has been published, since 2000, by the National Institute of Telecommunications – State Research Institute - a research and development institution focusing on telecommunications and information technologies.
 

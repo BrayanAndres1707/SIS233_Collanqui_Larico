@@ -12,6 +12,7 @@ CHECKS = [
     ("Gajewski_2026", "https://doi.org/10.26636/jtit.2026.2.2545", "Gajewski y Sałabun (2026)", "10.26636/jtit.2026.2.2545"),
     ("Gentile_2024", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11086354/", "Gentile et al. (2024)", "10.3390/s24092781"),
     ("revista", "https://www.jtit.pl/jtit/about/submissions", "JTIT instructions for authors", ""),
+    ("revista_about", "https://www.jtit.pl/jtit/about", "JTIT about / indexing / open access", ""),
 ]
 
 sys.stdout.reconfigure(encoding="utf8")

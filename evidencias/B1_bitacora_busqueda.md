@@ -17,9 +17,13 @@
 **Criterios de exclusión:** sin texto completo accesible, duplicados, revisiones sin evidencia medible o fuera del ámbito MQTT/IoT.
 **Corpus retenido:** 11 fuentes arbitradas en `B1_matriz_antecedentes.csv`; todas con PDF local en el proyecto de tesis V7.
 
+## Cotejo de los 11 PDFs del corpus (2026-12-27)
+
+Los 11 IDs de `B1_matriz_antecedentes.csv` se localizaron sin faltantes en `2DA UNIDAD\PDFs_referencias\` y se verificaron las páginas/tablas citadas: id 6 `Chien_2025_ModelosEndToEnd_Broker.pdf` (pp. 13–15, tabla 6), id 7 `DeRango_2025_DLST_MQTT_Topicos.pdf` (p. 12, tabla 8), id 9 `Gajewski_2026_CifradoAES_ESP32_IDS.pdf` (pp. 4–5, tabla 3), id 10 `Gentile_2024_DesempenoSeguridadMedicion.pdf` (pp. 8, 15), id 12 `Has_2024_CompresionSeguridadAgriIoT.pdf` (pp. 3, 10), id 13 `Hintaw_2023_RSSCifradoSimetricoMQTT.pdf` (pp. 6, 20), id 14 `Hue_2021_PrivacyEnhancedMQTT.pdf` (p. 1, resumen; el encabezado del PDF acredita `Electronics 2022, 11, 70`, por lo que la cita Hue et al. (2022) es correcta pese al prefijo del nombre de archivo), id 23 `Karmous_2024_CifradoHibridoE2E_MitM.pdf` (pp. 1, 9), id 25 `Laghari_2024_EcosistemaMQTT_Vulnerabilidades.pdf` (pp. 7, 11), id 26 `Liu_2024_EsquemaSeguridadSM4_MQTT.pdf` (pp. 1, 7) e id 38 `VanGlabbeek_2022_FrameworkSeguridadPubSub.pdf` (pp. 1–3).
+
 ## Verificación en vivo del 2026-12-27
 
-Navegador Chromium 152.0.7977.8, fecha `2026-12-27T03:17-05:00`. Registro machine-readable en `fuentes/verificacion.csv`, captura compuesta en `B1_verificacion.png` y capturas individuales en `fuentes/`.
+Navegador Chromium 152.0.7977.8, fecha `2026-12-27T22:31:45-05:00` a `2026-12-27T22:32:02-05:00`. Registro machine-readable reproducible con `python -I evidencias/fuentes/verificar.py` en `fuentes/verificacion.csv`, captura compuesta en `B1_verificacion.png` y capturas individuales en `fuentes/`.
 
 | Fuente | DOI / URL consultada | Destino | HTTP | Respaldo |
 |---|---|---|---|---|

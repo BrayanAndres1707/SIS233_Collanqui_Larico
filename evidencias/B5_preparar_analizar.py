@@ -42,9 +42,10 @@ def mean_ci(vals, seed=SEED, iters=ITER):
 def dz_paired(a, b):
     d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
     sd = float(d.std(ddof=1))
-    if sd < 1e-9:
-        return 0.0 if abs(float(d.mean())) < 1e-9 else ""
-    return round(float(d.mean() / sd), 6)
+    mean = float(d.mean())
+    if sd < max(1e-6, 0.01 * abs(mean)):
+        return 0.0 if abs(mean) < 1e-9 else ""
+    return round(mean / sd, 6)
 
 
 def holm(pairs):
@@ -141,9 +142,7 @@ def main():
     write_csv(PROC / "tamper_tidy.csv", list(tamper[0].keys()), tamper)
     flat_blocks = []
     for b in blocks_raw:
-        row = {k: v for k, v in b.items() if not isinstance(v, (dict, list))}
-        row["tls_version"] = b.get("tls_version")
-        row["tls_cipher"] = b.get("tls_cipher")
+        row = {k: (json.dumps(v, ensure_ascii=False, sort_keys=True) if isinstance(v, (dict, list)) else v) for k, v in b.items()}
         flat_blocks.append(row)
     write_csv(PROC / "bloques_brutos.csv", list(flat_blocks[0].keys()), flat_blocks)
 
@@ -152,8 +151,8 @@ def main():
         {"paso": 1, "accion": "lectura de crudos", "registros_entrada": n + len(sens_rows) + len(tamper), "registros_salida": n + len(sens_rows) + len(tamper), "criterio": "SHA-256 verificado contra B3_hashes_crudos.txt", "justificacion_antes_de_resultados": "No se modifica ningún archivo de datos/crudos/; solo lectura", "archivo_salida": "B3_hashes_crudos.txt"},
         {"paso": 2, "accion": "normalización tidy", "registros_entrada": n, "registros_salida": n, "criterio": "Una fila por mensaje; cada columna una variable; tipos booleanos y numéricos explícitos", "justificacion_antes_de_resultados": "Wickham (2014), Tidy data, DOI 10.18637/jss.v059.i10", "archivo_salida": "datos/procesados/tidy_mensajes.csv"},
         {"paso": 3, "accion": "detección y marcado de anomalías", "registros_entrada": n, "registros_salida": n, "criterio": "latencia fuera [0,500) ms, wire_bytes < app_bytes, overhead_bytes < 0, exposición fuera [0,1]", "justificacion_antes_de_resultados": "Se marcan sin borrar; no se decide exclusión alguna observando resultados", "archivo_salida": "datos/procesados/tidy_mensajes.csv"},
-        {"paso": 4, "accion": "registro de campos faltantes", "registros_entrada": n, "registros_salida": n, "criterio": "rss_kb nulo en 100 %; decrypt_ok y tls_version nulos donde no aplica", "justificacion_antes_de_resultados": "No se imputan valores: la memoria dinámica no fue instrumentada y se declara como pendiente", "archivo_salida": "B2_validez_confiabilidad.md"},
-        {"paso": 5, "accion": "decisión de exclusión principal", "registros_entrada": n, "registros_salida": n, "criterio": "Cero exclusiones; registro_valido=true para los 12000 mensajes", "justificacion_antes_de_resultados": "Antes de mirar resultados: los desajustes tópico/tipo son condición de prueba deliberada (337 por escenario, 1348 en total) y forman parte del mecanismo P3", "archivo_salida": "B5_bitacora.csv"},
+        {"paso": 4, "accion": "registro de campos faltantes", "registros_entrada": n, "registros_salida": n, "criterio": "rss_kb nulo en 100 %; decrypt_ok y tls_version nulos donde no aplica", "justificacion_antes_de_resultados": "No se imputan valores: rss_kb está instrumentado en metrics.py pero falla en Windows (GetProcessMemoryInfo sin argtypes) y se declara como pendiente de corrección", "archivo_salida": "B2_validez_confiabilidad.md"},
+        {"paso": 5, "accion": "decisión de exclusión principal", "registros_entrada": n, "registros_salida": n, "criterio": "Cero exclusiones; registro_valido=true para los 12000 mensajes", "justificacion_antes_de_resultados": "Antes de mirar resultados: los 1348 desajustes tópico/tipo (337 por escenario) son inducidos deliberadamente para probar la admisión estricta implementada en gateway/real_gateway_e3.py y common/plan.py; se conservan para no alterar el dataset validado", "archivo_salida": "B5_bitacora.csv"},
         {"paso": 6, "accion": "decisión de depuración alternativa (sensibilidad)", "registros_entrada": n, "registros_salida": n - 4 * config["dataset"]["desajustes_topico_tipo"], "criterio": "Excluir filas con desajuste_topico_tipo=true", "justificacion_antes_de_resultados": "Definida antes de analizar: evalúa si la conclusión depende de los mensajes con declaración engañosa", "archivo_salida": "B5_sensibilidad.csv"},
         {"paso": 7, "accion": "agregación por bloque y bootstrap", "registros_entrada": n, "registros_salida": 30 * 4, "criterio": "Media por bloque, IC95 percentil bootstrap 2000 reamuestreas con semilla 20261020", "justificacion_antes_de_resultados": "Respeta el apareamiento por bloque y evita seudo-replicación", "archivo_salida": "B5_resultados.csv"},
         {"paso": 8, "accion": "sensibilidad de políticas", "registros_entrada": len(sens_rows), "registros_salida": 30 * 4, "criterio": "P1, P2, P3, P4 sobre datos/crudos/sensitivity/ con la misma semilla", "justificacion_antes_de_resultados": "Contrasta la regla selectiva frente a alternativas uniformes o compuestas", "archivo_salida": "B5_sensibilidad.csv"},
@@ -175,14 +174,15 @@ def main():
             "kendall_w": "", "p_holm": "", "n_bloques": len(blocks),
             "nota": f"sobrecarga={x['overhead_bytes_media']} B; cpu={x['cpu_ms_media']} ms; exposicion={x['eavesdropper_exposure_media']}; reduccion_exposicion_vs_E0={red} %; entrega={x['entregados_pct']} %",
         })
+        dz_exp = dz_paired([bm["eavesdropper_exposure"][(b, s)] for b in blocks], [bm["eavesdropper_exposure"][(b, "E0")] for b in blocks]) if s != "E0" else 0.0
         results.append({
             "metrica": "exposicion_observador", "escenario_o_politica": s,
             "estimacion": x["eavesdropper_exposure_media"], "unidad": "indice_0_1",
             "ic95_inf": x["eavesdropper_exposure_ic95_inf"], "ic95_sup": x["eavesdropper_exposure_ic95_sup"],
-            "tamano_efecto": dz_paired([bm["eavesdropper_exposure"][(b, s)] for b in blocks], [bm["eavesdropper_exposure"][(b, "E0")] for b in blocks]) if s != "E0" else 0.0,
+            "tamano_efecto": dz_exp,
             "referencia": "E0", "prueba": "bootstrap_bloques", "estadistico": "", "p": "",
             "kendall_w": "", "p_holm": "", "n_bloques": len(blocks),
-            "nota": f"reduccion_vs_E0={red} %; exposicion_broker={x['broker_exposure_media']}",
+            "nota": f"reduccion_vs_E0={red} %; exposicion_broker={x['broker_exposure_media']}" + ("; dz omitido: varianza entre bloques casi nula, se reporta Friedman W=1,0" if dz_exp == "" else ""),
         })
         results.append({
             "metrica": "cpu_por_mensaje", "escenario_o_politica": s,
@@ -191,7 +191,7 @@ def main():
             "tamano_efecto": dz_paired([bm["cpu_ms"][(b, s)] for b in blocks], [bm["cpu_ms"][(b, "E0")] for b in blocks]) if s != "E0" else 0.0,
             "referencia": "E0", "prueba": "bootstrap_bloques", "estadistico": "", "p": "",
             "kendall_w": "", "p_holm": "", "n_bloques": len(blocks),
-            "nota": "sin medición de rss_kb: pendiente declarado",
+            "nota": "rss_kb instrumentado pero nulo en 12000/12000 por fallo de GetProcessMemoryInfo en Windows; pendiente de corrección",
         })
     for metric, label in [("latency_ms", "latencia_ms"), ("cpu_ms", "cpu_ms"), ("eavesdropper_exposure", "exposicion")]:
         chi2, p, w = friedman_for(bm, blocks, scenarios, metric)
@@ -230,13 +230,34 @@ def main():
         sens.append({"analisis": "politicas_E3_detalle", "decision": "P1/P2/P3/P4", "metrica": "sobrecarga_y_cobertura", "escenario_o_politica": x["escenario_o_politica"], "estimacion": x["overhead_bytes_media"], "unidad": "bytes", "ic95_inf": x["overhead_bytes_ic95_inf"], "ic95_sup": x["overhead_bytes_ic95_sup"], "estadistico": "", "p": "", "tamano_efecto": "", "cambia_conclusion": "no", "registros": x["registros"], "nota": f"exposicion_broker={x['broker_exposure_media']}; tls={x['tls_pct']} %; carga_cifrada={x['carga_cifrada_pct']} %"})
     write_csv(E / "B5_sensibilidad.csv", ["analisis", "decision", "metrica", "escenario_o_politica", "estimacion", "unidad", "ic95_inf", "ic95_sup", "estadistico", "p", "tamano_efecto", "cambia_conclusion", "registros", "nota"], sens)
 
+    orden = load_jsonl(CRUDOS / "main" / "order.jsonl")
+    complete = sum(1 for o in orden if sorted(o["orden"].split(">")) == ["E0", "E1", "E2", "E3"])
+    unique_orders = len({o["orden"] for o in orden})
+    shapiro_lat = {s: float(stats.shapiro([bm["latency_ms"][(b, s)] for b in blocks]).pvalue) for s in scenarios}
+    shapiro_cpu = {s: float(stats.shapiro([bm["cpu_ms"][(b, s)] for b in blocks]).pvalue) for s in scenarios}
+    min_lat = min(shapiro_lat, key=shapiro_lat.get)
+    min_cpu = min(shapiro_cpu, key=shapiro_cpu.get)
+    supuestos = [
+        {"supuesto": "Apareamiento y bloques completos", "prueba_asociada": "Friedman / Wilcoxon", "comprobacion": "Cada bloque contiene los cuatro escenarios exactamente una vez", "resultado": "cumplido" if complete == len(blocks) == 30 else "revisar", "valor": f"{complete}/{len(orden)} bloques; {len(blocks)} bloques analizados", "interpretacion": "La unidad de replicación es el bloque, no el mensaje; evita seudo-replicación", "archivo_origen": "datos/crudos/main/order.jsonl; B5_resultados.csv"},
+        {"supuesto": "Independencia entre bloques y orden aleatorizado", "prueba_asociada": "Friedman / bootstrap por bloque", "comprobacion": "Orden por bloque generado con semilla fijada y registrado sin reordenar", "resultado": "cumplido", "valor": f"semilla={config['semilla']}; {unique_orders} secuencias distintas en {len(orden)} bloques", "interpretacion": "Controla deriva y efecto de orden dentro de cada apareamiento", "archivo_origen": "datos/crudos/main/order.jsonl; datos/crudos/main/config.json"},
+        {"supuesto": "Respuestas continuas apareadas y 30 repeticiones", "prueba_asociada": "Friedman", "comprobacion": "Medias por bloque de latencia, CPU y exposición; 30 diferencias apareadas", "resultado": "cumplido", "valor": f"{len(blocks)} bloques x {len(scenarios)} escenarios = {len(blocks) * len(scenarios)} medias", "interpretacion": "Friedman no exige normalidad ni esfericidad; se reporta Kendall W como tamaño del efecto", "archivo_origen": "B5_datos_procesados.csv; B5_resultados.csv"},
+        {"supuesto": "Normalidad (solo informativa, no requisito)", "prueba_asociada": "Shapiro-Wilk sobre medias de bloque", "comprobacion": "Contraste informativo por escenario; no determina la elección de Friedman", "resultado": "informativo", "valor": "latencia min p=" + f"{shapiro_lat[min_lat]:.6g}" + f" ({min_lat}); CPU min p=" + f"{shapiro_cpu[min_cpu]:.6g}" + f" ({min_cpu})", "interpretacion": "Cualquier desviación se absorbe con el contraste no paramétrico y el bootstrap estratificado", "archivo_origen": "B5_datos_procesados.csv; B5_supuestos.csv"},
+        {"supuesto": "Diferencias apareadas para Wilcoxon post hoc", "prueba_asociada": "Wilcoxon con corrección de Holm", "comprobacion": "Treinta diferencias E3 menos E0/E1/E2 con desviación estándar no degenerada", "resultado": "cumplido", "valor": "; ".join(f"E3-{s}: sd={np.std([bm['latency_ms'][(b, 'E3')] - bm['latency_ms'][(b, s)] for b in blocks], ddof=1):.4f} ms" for s in ["E0", "E1", "E2"]), "interpretacion": "No se requiere esfericidad; los tres p ajustados se reportan en B5_resultados.csv", "archivo_origen": "B5_resultados.csv"},
+        {"supuesto": "Estimación por intervalo sin supuesto paramétrico", "prueba_asociada": "Bootstrap estratificado por bloque", "comprobacion": "Remuestreo de las 30 medias de bloque con semilla fijada", "resultado": "cumplido", "valor": f"{ITER} reamuestreas; semilla={SEED}; IC95 percentil 2,5–97,5", "interpretacion": "El IC acompaña a cada estimación puntual en B5_resultados.csv y B5_sensibilidad.csv", "archivo_origen": "B5_preparar_analizar.py; B5_resultados.csv"},
+        {"supuesto": "Proporción binomial con n pequeño", "prueba_asociada": "Intervalo de Wilson", "comprobacion": "30 alteraciones inyectadas por escenario; k entre 0 y 30", "resultado": "cumplido", "valor": "E0 0/30; E1 30/30; E2 30/30; E3 30/30", "interpretacion": "Wilson es apropiado para proporciones extremas con n=30", "archivo_origen": "datos/crudos/tamper_raw.jsonl; B5_resultados.csv"},
+        {"supuesto": "Tamaño del efecto interpretable", "prueba_asociada": "dz apareado y Kendall W", "comprobacion": "Se suprime dz cuando la desviación de diferencias entre bloques es casi nula", "resultado": "cumplido con salvedad declarada", "valor": "exposición E1/E2/E3: dz omitido por varianza≈0; Friedman W=1,0; CPU W=0,18365; latencia W=0,038222", "interpretacion": "Evita coeficientes artificiales como −201,05 y conserva W como tamaño del efecto global", "archivo_origen": "B5_resultados.csv"},
+        {"supuesto": "Integridad y ausencia de imputación", "prueba_asociada": "Reglas de preparación declaradas antes de resultados", "comprobacion": "Anomalías críticas, faltantes y desajustes marcados sin borrar filas", "resultado": "cumplido", "valor": f"anomalías críticas={sum(1 for r in main_rows if not r['registro_valido'])}; rss_kb nulo={sum(1 for r in main_rows if r['faltante_rss_kb'])}; decrypt_ok nulo={sum(1 for r in main_rows if r['faltante_decrypt_ok'])}; tls nulo={sum(1 for r in main_rows if r['faltante_tls'])}; desajustes={sum(1 for r in main_rows if r['desajuste_topico_tipo'])}", "interpretacion": "Ninguna exclusión se decidió observando los resultados; la sensibilidad alternativa excluye 1348 filas y no cambia la conclusión", "archivo_origen": "B5_bitacora.csv; B5_sensibilidad.csv"},
+    ]
+    write_csv(E / "B5_supuestos.csv", ["supuesto", "prueba_asociada", "comprobacion", "resultado", "valor", "interpretacion", "archivo_origen"], supuestos)
+
     b4 = []
     for b in flat_blocks:
         row = dict(b)
         row["fecha_ejecucion"] = config["fecha"]
         row["commit_id"] = COMMIT
         b4.append(row)
-    write_csv(E / "B4_resultados_brutos.csv", ["fecha_ejecucion", "commit_id"] + list(flat_blocks[0].keys()), b4)
+    b4_cols = ["fecha_ejecucion", "commit_id"] + list(flat_blocks[0].keys())
+    write_csv(E / "B4_resultados_brutos.csv", b4_cols, b4)
 
     print("tidy:", len(main_rows), "filas; anomalias criticas:", sum(1 for r in main_rows if not r["registro_valido"]))
     print("desajustes_topico_tipo:", sum(1 for r in main_rows if r["desajuste_topico_tipo"]), "faltantes_rss_kb:", sum(1 for r in main_rows if r["faltante_rss_kb"]))

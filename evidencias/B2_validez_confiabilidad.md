@@ -20,6 +20,6 @@
 - Consulta de sensibilidad con política alternativa (`P1`, `P2`, `P4` sobre `datos/crudos/sensitivity/`) y depuración alternativa (exclusión de desajustes tópico/tipo); conclusión estable.
 
 ## Qué falta (declarado)
-- `rss_kb` está nulo en el 100 % de los 12 000 registros: la memoria dinámica **no fue instrumentada** en esta versión del banco y por eso no se reporta ninguna cifra de memoria.
+- `rss_kb` **sí está instrumentado** en `2DA UNIDAD\src\hybridmqtt\metrics.py:64-82`, pero en Windows `GetProcessMemoryInfo` se invoca sin declarar `argtypes` y devuelve `None`, por lo que el campo es nulo en 12 000/12 000 registros. No se reporta ninguna cifra de memoria ni se imputa: la corrección de esa instrumentación queda declarada como pendiente.
 - No se ejecutó una campaña física definitiva con ESP32 en esta entrega; los crudos corresponden al banco de pruebas de software con fecha `2026-11-16` documentado en `B3_ficha_recoleccion.md`. Los resultados se limitan a ese entorno.
 - No se midió consumo energético ni escalabilidad con miles de suscriptores.

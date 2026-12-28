@@ -23,7 +23,7 @@ total_ms,Tiempo total de publicación más confirmación,real,ms,>=0,NA,main/all
 encrypt_ms,Tiempo de cifrado autenticado en el publicador,real,ms,>=0,0 (sin cifrado),main/all.jsonl
 decrypt_ms,Tiempo de descifrado autenticado en el suscriptor,real,ms,>=0,0 o null (sin cifrado),main/all.jsonl
 cpu_ms,Tiempo de CPU por mensaje en el bloque,real,ms,>=0,NA,main/all.jsonl
-rss_kb,Memoria residente del proceso; no instrumentada en esta versión del banco,entero,KB,>0,null (100 % de registros; pendiente declarado),main/all.jsonl
+rss_kb,Memoria residente del proceso; instrumentada en metrics.py pero falla en Windows por GetProcessMemoryInfo sin argtypes y devuelve None,entero,KB,>0,null (12000/12000 registros; pendiente de corrección declarado),main/all.jsonl
 tls_version,Versión de TLS negociada; solo aplica a canales TLS,cadena,—,TLSv1.3,null (canal plain),main/all.jsonl
 tls_cipher,Suite TLS negociada; solo aplica a canales TLS,cadena,—,TLS_AES_256_GCM_SHA384,null (canal plain),main/all.jsonl
 wire_credentials_visible,Credenciales legibles para un observador pasivo del cable,booleano,—,true;false,NA,main/all.jsonl
@@ -33,5 +33,40 @@ wire_metadata_visible,Metadatos no confidenciales visibles en el cable,booleano,
 broker_payload_visible,Carga legible para el bróker,booleano,—,true;false,NA,main/all.jsonl
 eavesdropper_exposure,Índice de exposición al observador pasivo (0 = reservado; 1 = expuesto),real,adimensional,0.0–1.0,NA,main/all.jsonl
 broker_exposure,Índice de exposición frente al bróker (0 = reservado; 1 = expuesto),real,adimensional,0.0–1.0,NA,main/all.jsonl
-mechanism,Mecanismo que detectó la alteración en la prueba de manipulación,cadena,—,ninguno;registro_tls;etiqueta_gcm;etiqueta_gcm;registro_tls,NA,datos/crudos/tamper_raw.jsonl
+mechanism,Mecanismo que detectó la alteración en la prueba de manipulación,cadena,—,ninguno;registro_tls;etiqueta_gcm,NA,datos/crudos/tamper_raw.jsonl
 detected,La alteración inyectada fue detectada,booleano,—,true;false,NA,datos/crudos/tamper_raw.jsonl
+messages,Mensajes intentados en el bloque/escenario,entero,mensajes,100 en la corrida principal,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+loss_pct,Porcentaje de mensajes no entregados en el bloque,real,%,0.0-100.0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+wall_s,Duración de pared del bloque,real,s,>0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+throughput_msg_s,Mensajes entregados por segundo en el bloque,real,mensajes/s,>=0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+cpu_ms_total,Tiempo total de CPU del bloque,real,ms,>=0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+cpu_ms_per_message,Tiempo de CPU por mensaje en el bloque,real,ms,>=0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+connect_ms,"Tiempos de establecimiento de conexión por canal del bloque; en CSV aparece como cadena JSON",objeto JSON (cadena JSON en CSV),ms,"claves pub-tls, pub-plain, sub-tls, sub-plain; >=0",no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+subscribe_ms,"Tiempos de suscripción por canal del bloque; en CSV aparece como cadena JSON",objeto JSON (cadena JSON en CSV),ms,"claves sub-tls, sub-plain; >=0",no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+credentials_visible,"Visibilidad de credenciales por canal en la captura del bloque; en CSV aparece como cadena JSON",objeto JSON (cadena JSON en CSV),—,"{""plain"": false, ""tls"": false}",no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+environment,"Metadatos de entorno embebidos en el bloque; en CSV aparece como cadena JSON (sistema, versión, arquitectura, procesador, Python, CPUs)",objeto JSON (cadena JSON en CSV),NA,objeto con claves sistema/version_sistema/arquitectura/procesador/python/cpus,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+fecha_ejecucion,Fecha/hora de la ejecución original registrada en config.json,cadena ISO-like,NA,YYYY-MM-DD HH:MM:SS,no aplica,datos/crudos/main/config.json (propagada a B4_resultados_brutos.csv)
+commit_id,Identificador del commit auditado que reproduce el análisis,cadena,NA,hash git de 40 caracteres o referencia declarada,no aplica,B4_ejecucion_limpia.md / repositorio git
+experimento,Nombre del experimento declarado en la configuración,cadena,NA,texto libre controlado,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+bloques,Número de bloques del diseño,entero,bloques,entero > 0,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+mensajes_por_bloque,Mensajes por bloque y escenario,entero,mensajes,entero > 0,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+escenarios,Lista de escenarios ejecutados,lista,NA,"subconjunto de E0,E1,E2,E3",no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+politicas_e3,Lista de políticas evaluadas para E3,lista,NA,"subconjunto de P1,P2,P3,P4",no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+semilla,Semilla maestra del generador/orden experimental,entero,NA,20261020,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+duracion_s,Duración total de la corrida,real,s,>0,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+mensajes_totales,Total de registros de mensajes en la corrida,entero,mensajes,12000,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+dataset,"Resumen del dataset declarado (conteos, desajustes, tamaños)",objeto JSON,NA,"objeto con total_mensajes,bloques,por_topico,por_tipo_declarado,desajustes_topico_tipo,tamano_promedio_bytes,tamano_min_bytes,tamano_max_bytes",no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+entorno,"Metadatos de ejecución (sistema, arquitectura, Python, CPUs)",objeto JSON,NA,"objeto con sistema,version_sistema,arquitectura,procesador,python,cpus",no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+tls,Parámetros TLS/cifrado declarados del artefacto,objeto JSON,NA,"objeto con protocolo,version_minima,suites_tls13,cifrado_carga,nonce,dato_asociado,envoltura,sobrecarga_por_mensaje",no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+fecha,Fecha/hora declarada de la corrida original,cadena ISO-like,NA,YYYY-MM-DD HH:MM:SS,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
+desajuste_topico_tipo,Indicador derivado de que topic_category difiere de declared_type,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+desajuste_activo_declarado,Indicador derivado de que content_asset difiere de declared_type,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+anomalia_latencia,Indicador derivado de latencia fuera de [0,500) ms,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+anomalia_wire,Indicador derivado de wire_bytes < app_bytes u overhead_bytes < 0,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+anomalia_exposicion,Indicador derivado de exposición fuera de [0,1] en observador o bróker,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+faltante_rss_kb,Indicador derivado de rss_kb nulo por fallo de instrumentación,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+faltante_decrypt_ok,Indicador derivado de decrypt_ok nulo donde no aplica descifrado,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+faltante_tls,Indicador derivado de tls_version nulo en canales plain,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+registro_valido,Indicador derivado de ausencia de anomalías críticas de integridad,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+incluido_analisis_principal,Indicador derivado de inclusión en la corrida principal,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+motivo_exclusion,Cadena reservada para justificar exclusiones explícitas,cadena,—,cadena vacía en la corrida principal,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
