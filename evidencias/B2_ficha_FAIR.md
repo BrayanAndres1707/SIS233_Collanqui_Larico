@@ -4,12 +4,12 @@ Basada en Wilkinson et al. (2016), *The FAIR Guiding Principles for scientific d
 
 | Principio | Campo | Valor |
 |---|---|---|
-| Findable | Identificador | `SIS233-2026-P26-221095A-v1.0` (local, en `README.md` y `B3_hashes_crudos.txt`) |
+| Findable | Identificador | `SIS233-2026-P26-221095A-v1.0` (local, en `B3_ficha_recoleccion.md`) |
 | Findable | Título | Resultados crudos del banco de pruebas de software del mecanismo híbrido selectivo para MQTT |
 | Findable | Descripción | 12 000 registros de mensaje (30 bloques × 4 escenarios × 100 mensajes) más 12 000 registros de sensibilidad de políticas y 120 registros de alteración |
-| Accessible | Repositorio | `evidencias/` en este paquete, con `analisis.bundle` para clon sin conexión y `MANIFEST_SHA256.txt` |
-| Accessible | Protocolo | Acceso abierto local y clon Git desde bundle; sin credenciales ni puertos restringidos |
-| Interoperable | Formato abierto | JSONL (UTF-8) en `datos/crudos/`, CSV (UTF-8) en resultados y `B2_diccionario_datos.csv` con 71 filas (crudos, metadatos y derivadas) |
+| Accessible | Repositorio | ZIP con `evidencias/` y `MANIFEST_SHA256.txt`; copia Git portátil `analisis.bundle` por separado |
+| Accessible | Protocolo | Extracción local del ZIP o clon desde el bundle; el remoto GitHub es privado |
+| Interoperable | Formato abierto | JSONL y JSON (UTF-8) en `datos/crudos/`, CSV (UTF-8) en resultados y `B2_diccionario_datos.csv` con 72 filas (crudos, metadatos y derivadas) |
 | Interoperable | Vocabulario | Nombres de variables y categorías documentados en `B2_diccionario_datos.csv`; esquema de TLS 1.3 y AES-256-GCM en `datos/crudos/main/config.json` |
 | Reusable | Licencia | Datos: CC BY 4.0 (`https://creativecommons.org/licenses/by/4.0/`). Código: MIT (`LICENSE`). Sin datos personales ni secretos |
 | Reusable | Procedencia | Generado por el banco de pruebas de software del proyecto de tesis SIS233, semilla `20261020`, fecha de ejecución `2026-11-16`; autor: Brayan Andrés Collanqui Larico (código P26-221095A) |

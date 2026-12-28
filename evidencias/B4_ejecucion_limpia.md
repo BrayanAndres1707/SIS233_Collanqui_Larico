@@ -2,7 +2,7 @@
 
 ## Commit auditado y entorno
 
-- **Commit de la corrida original registrado en `B4_resultados_brutos.csv`:** `ebecebc7c9672d01c7ffecac76c0325aaad95f13` («Entregable SIS233 P26-221095A: evidencias reproducibles desde crudos V7»). Por la naturaleza de Git, un archivo no puede contener el hash del commit que lo incluye; la verificación del estado final publicado se documenta más abajo sobre la rama `master`, sin alterar ese identificador congelado.
+- **Commit de referencia de los crudos en el repositorio SIS233:** `ebecebc7c9672d01c7ffecac76c0325aaad95f13`, del 27 de diciembre de 2026. `git diff ebecebc HEAD -- evidencias/datos/crudos` permite comprobar la continuidad de los datos. No consta en `config.json` el commit del ejecutable del experimento de noviembre; queda pendiente recuperar esa referencia. El ensayo en clon reproduce el análisis a partir de los crudos, no la adquisición original.
 - **Fecha de la verificación:** 2026-12-27, sobre Windows, clon local separado en `C:\Users\hola\AppData\Local\Temp\opencode\sis233_clean_h1`.
 - **Entorno nuevo:** `python -m venv .venv` con Python `3.13.12`, `numpy 2.5.5`, `scipy 1.18.1`, `matplotlib 3.11.2`, instalados únicamente desde `evidencias/requirements.txt`. `.gitattributes` fija `* -text` para conservar los bytes LF y que los hashes no dependan de la conversión CRLF de Windows.
 
@@ -13,7 +13,6 @@ git clone <repositorio-local> sis233_clean_h1
 python -m venv .venv
 .venv/Scripts/python -m pip install -r evidencias/requirements.txt
 .venv/Scripts/python -I evidencias/reproducir.py
-.venv/Scripts/python -I evidencias/manifest.py evidencias
 .venv/Scripts/python -I evidencias/manifest.py evidencias --check
 ```
 
@@ -30,8 +29,8 @@ B6_fig1.png y B6_fig2.png generadas; registros: 12000
 
 **Verificación byte a byte:** los 12 archivos derivados (`B5_datos_procesados.csv`, `B5_bitacora.csv`, `B5_supuestos.csv`, `B5_resultados.csv`, `B5_sensibilidad.csv`, `B4_resultados_brutos.csv`, `B6_fig1.png`, `B6_fig2.png` y los cuatro CSV de `datos/procesados/`) presentaron el mismo SHA-256 que los del repositorio de origen (`diferencias []`). Ningún crudo fue modificado; sus nueve huellas siguen coincidiendo con `B3_hashes_crudos.txt`.
 
-**Qué falló y cómo se resolvió:** en el clon limpio auditado no hubo fallos. Durante la preparación previa del entregable sí se presentaron y resolvedieron cuatro incidencias, registradas aquí para trazabilidad: (1) la instalación de Playwright en un entorno temporal falló por incompatibilidad de versión del navegador, resuelta fijando `executable_path` al `chromium_headless_shell-1237` en caché; (2) `matplotlib 3.11.2` rechazó `labels=` en los boxplots, resuelto con `tick_labels=`; (3) el primer cálculo de sensibilidad agrupó incorrectamente por escenario en lugar de por política, corregido antes de fijar `B5_sensibilidad.csv`; (4) Git en Windows convertía LF a CRLF en la clonación, resuelto añadiendo `.gitattributes` con `* -text`. Ninguna corrección alteró los crudos ni los resultados validados de la tesis V7.
+**Qué falló y cómo se resolvió:** en el clon inicial no hubo fallos. Durante la preparación previa se resolvieron cuatro incidencias: incompatibilidad de Playwright con el navegador mediante selección de Chromium en caché; cambio de `labels` a `tick_labels` en Matplotlib; agrupación de sensibilidad por política y conservación de bytes en Git mediante `.gitattributes`. En la revisión posterior se corrigió la leyenda de la figura 2 y se añadió la comprobación automática de huellas, orden y apareamiento.
 
-**Commit_id en resultados brutos:** `B4_resultados_brutos.csv` lleva `fecha_ejecucion = 2026-11-16 21:21:06` (de `datos/crudos/main/config.json`) y `commit_id = ebecebc7c9672d01c7ffecac76c0325aaad95f13`, identificador congelado de la corrida original cuya regeneración se auditó arriba; la última auditoría del estado entregado se registra en el párrafo siguiente.
+**Procedencia de B4:** `fecha_ejecucion = 2026-11-16 21:21:06` viene de `datos/crudos/main/config.json`; `commit_id` identifica la copia versionada descrita arriba. Las otras 16 columnas se cotejaron con las 120 líneas de `main/blocks.jsonl` en el orden original, interpretando las cuatro columnas de objetos como JSON y las celdas TLS vacías como nulos.
 
-**Verificación final del estado entregado:** el repositorio se exporta a `analisis.bundle`, se clona en otro directorio limpio con entorno virtual nuevo y se ejecutan `python -I evidencias/reproducir.py` y `python -I evidencias/manifest.py evidencias --check`, obteniendo `SHA-256 OK: 75 archivos` con un manifiesto idéntico al del repositorio original (los 12 derivados, incluido `B5_supuestos.csv`, regenerados byte a byte y los nueve crudos intactos). `MANIFEST_SHA256.txt` es la autoridad final de hashes; ninguna verificación posterior altera crudos ni resultados.
+**Control de la edición del 28 de diciembre de 2026:** exportar a `analisis.bundle`, clonar en una carpeta nueva y usar un entorno virtual recién instalado. El criterio de aceptación es `SHA-256 OK: 78 archivos` tanto antes como después de `python -I evidencias/reproducir.py`, siempre con `--check` sobre el manifiesto publicado. `git status --porcelain` debe quedar vacío. Los tres archivos adicionales frente a la edición previa corresponden a la verificación de Has et al. (2024).

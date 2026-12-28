@@ -94,7 +94,7 @@ def fig2(tidy):
     ax2.set_xlabel("Escenario")
     ax2.set_title("Distribución de sobrecarga (bytes)")
     ax2.grid(axis="y", alpha=0.3)
-    ax2.legend([bp2["boxes"][0]], ["Incluye wire_bytes + ack_bytes − app_bytes"], loc="upper left")
+    ax2.legend([bp2["boxes"][0]], ["Envío: wire_bytes − app_bytes (sin ACK)"], loc="upper left")
 
     fig.text(0.01, 0.01, source_text(), fontsize=8, color="#444444")
     fig.tight_layout(rect=[0, 0.06, 1, 0.92])

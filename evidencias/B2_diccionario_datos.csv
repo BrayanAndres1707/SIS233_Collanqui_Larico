@@ -1,31 +1,32 @@
 nombre,descripcion,tipo,unidad,valores_permitidos,codigo_faltante,archivo_origen
-block,Bloque emparejado de ejecución (1 a 30); unidad de replicación y apareamiento estadístico,entero,bloque,1–30,NA,main/all.jsonl; main/blocks.jsonl
-scenario,Escenario comparado de protección,cadena,—,E0;E1;E2;E3,NA,main/all.jsonl
-policy,Política de decisión selectiva aplicada en E3,cadena,—,P3;fixed,NA,main/all.jsonl
+block,Bloque de ejecución y unidad de replicación estadística,entero,bloque,1–30,NA,main y sensitivity: all.jsonl; blocks.jsonl; order.jsonl
+orden,Secuencia de escenarios por bloque; no codifica el orden de políticas de E3,cadena,—,permutación de E0>E1>E2>E3 en main; E3 en sensitivity,NA,main/order.jsonl; sensitivity/order.jsonl
+scenario,Escenario comparado de protección,cadena,—,E0;E1;E2;E3,NA,main y sensitivity: all.jsonl; blocks.jsonl; tamper_raw.jsonl
+policy,Regla evaluada o indicador de escenario fijo,cadena,—,fixed;P3 en main; P1 a P4 en sensitivity; P3 en tamper,NA,main y sensitivity: all.jsonl; blocks.jsonl; tamper_raw.jsonl
 message_id,Identificador único del mensaje dentro del bloque,cadena,—,bNN-mNNN,NA,main/all.jsonl; datos/crudos/tamper_raw.jsonl
-topic,Nombre del tópico MQTT publicado,cadena,—,iot/planta/<categoria>/dispositivo-N,NA,main/all.jsonl
+topic,Nombre del tópico MQTT publicado,cadena,—,iot/planta/<categoría>/<sensor o actuador o dispositivo-N>,NA,main/all.jsonl; sensitivity/all.jsonl
 topic_category,Categoría semántica derivada del tópico,cadena,—,configuration;control;credential;telemetry,NA,main/all.jsonl
-declared_type,Tipo declarado por el publicador en la carga,cadena,—,configuration;control;credential;telemetry,NA,main/all.jsonl
+declared_type,Tipo declarado en los metadatos del generador,cadena,—,configuration;control;credential;telemetry,NA,main/all.jsonl; sensitivity/all.jsonl
 content_asset,Activo real de la carga generada por el dataset,cadena,—,configuration;control;credential;telemetry,NA,main/all.jsonl
 channel,Canal de transporte empleado,cadena,—,plain;tls,NA,main/all.jsonl
 protection,Mecanismo efectivo aplicado al mensaje,cadena,—,none;tls;payload;both,NA,main/all.jsonl; datos/crudos/tamper_raw.jsonl
-decision_basis,Regla que originó la decisión de protección,cadena,—,E0 sin protección;E1 protección de transporte;E2 protección de carga útil;activo=<categoria>,NA,main/all.jsonl
-delivered,El suscriptor recibió el mensaje,booleano,—,true;false,NA,main/all.jsonl; datos/crudos/tamper_raw.jsonl
-decrypt_ok,El suscriptor verificó y descifró la carga; no aplica sin cifrado de carga,booleano,—,true,null (sin cifrado de carga),main/all.jsonl
+decision_basis,Regla que originó la decisión de protección,cadena,—,descripción fija E0–E2 o criterio tópico; tipo_declarado; activo; tópico y contenido,NA,main/all.jsonl; sensitivity/all.jsonl
+delivered,Recepción individual en all y tamper; número de entregas en blocks,booleano por mensaje o entero por bloque,mensajes para el recuento,true;false en all y tamper; 0 a messages en blocks,NA,main y sensitivity: all.jsonl; blocks.jsonl; tamper_raw.jsonl
+decrypt_ok,Verificación y descifrado de la carga,booleano,—,true;false,null (sin cifrado de carga),main/all.jsonl; sensitivity/all.jsonl
 app_bytes,Longitud de la carga útil de aplicación antes de proteger,entero,bytes,130–398,NA,main/all.jsonl
 encrypted_payload,La carga de aplicación fue cifrada en origen,booleano,—,true;false,NA,main/all.jsonl
 wire_bytes,Bytes observados en el tramo de red para el mensaje,entero,bytes,>0,NA,main/all.jsonl
-ack_bytes,Bytes de confirmación MQTT asociados al intercambio,entero,bytes,>0,NA,main/all.jsonl
-overhead_bytes,Sobrecarga total respecto a la carga de aplicación (wire_bytes + ack_bytes - app_bytes),entero,bytes,>=0,NA,main/all.jsonl
-latency_ms,Demora de publicación a recepción verificada en el suscriptor,real,ms,>=0,NA,main/all.jsonl
+ack_bytes,Bytes en el sentido bróker a publicador; fuera de la sobrecarga de envío,entero,bytes,>=0,NA,main/all.jsonl; sensitivity/all.jsonl
+overhead_bytes,Sobrecarga de envío respecto a la carga de aplicación (wire_bytes - app_bytes),entero,bytes,>=0,NA,main/all.jsonl; sensitivity/all.jsonl
+latency_ms,Desde el inicio de publish hasta la recepción del mensaje cuya carga se valida después,real,ms,>=0,null si no se recibió,main/all.jsonl; sensitivity/all.jsonl
 tx_ms,Tiempo de transmisión del paquete PUBLISH,real,ms,>=0,NA,main/all.jsonl
-total_ms,Tiempo total de publicación más confirmación,real,ms,>=0,NA,main/all.jsonl
-encrypt_ms,Tiempo de cifrado autenticado en el publicador,real,ms,>=0,0 (sin cifrado),main/all.jsonl
-decrypt_ms,Tiempo de descifrado autenticado en el suscriptor,real,ms,>=0,0 o null (sin cifrado),main/all.jsonl
-cpu_ms,Tiempo de CPU por mensaje en el bloque,real,ms,>=0,NA,main/all.jsonl
-rss_kb,Memoria residente del proceso; instrumentada en metrics.py pero falla en Windows por GetProcessMemoryInfo sin argtypes y devuelve None,entero,KB,>0,null (12000/12000 registros; pendiente de corrección declarado),main/all.jsonl
-tls_version,Versión de TLS negociada; solo aplica a canales TLS,cadena,—,TLSv1.3,null (canal plain),main/all.jsonl
-tls_cipher,Suite TLS negociada; solo aplica a canales TLS,cadena,—,TLS_AES_256_GCM_SHA384,null (canal plain),main/all.jsonl
+total_ms,Intervalo desde el inicio de publish hasta terminar la espera de entrega,real,ms,>=0,NA,main/all.jsonl; sensitivity/all.jsonl
+encrypt_ms,Tiempo de cifrado en el publicador,real,ms,>=0; cero sin cifrado,NA,main/all.jsonl; sensitivity/all.jsonl
+decrypt_ms,Tiempo de descifrado en el suscriptor,real,ms,>=0; cero sin cifrado,NA,main/all.jsonl; sensitivity/all.jsonl
+cpu_ms,Media del tiempo de CPU del proceso anfitrión por mensaje repetida en todas las filas del bloque y condición,real,ms/mensaje,>=0,NA,main/all.jsonl; sensitivity/all.jsonl
+rss_kb,Memoria residente del proceso anfitrión; fallo de instrumentación en Windows (metrics.py),entero,KiB,>=0,null en JSONL o vacío en CSV (12000/12000 en main; sin imputación),main/all.jsonl; sensitivity/all.jsonl
+tls_version,Versión negociada en el canal o sesión con TLS,cadena,—,TLSv1.3,null (sin TLS); vacío en CSV,main y sensitivity: all.jsonl; blocks.jsonl
+tls_cipher,Suite negociada en el canal o sesión con TLS,cadena,—,TLS_AES_256_GCM_SHA384,null (sin TLS); vacío en CSV,main y sensitivity: all.jsonl; blocks.jsonl
 wire_credentials_visible,Credenciales legibles para un observador pasivo del cable,booleano,—,true;false,NA,main/all.jsonl
 wire_topic_visible,Tópico legible para un observador pasivo del cable,booleano,—,true;false,NA,main/all.jsonl
 wire_payload_visible,Carga legible para un observador pasivo del cable,booleano,—,true;false,NA,main/all.jsonl
@@ -38,15 +39,15 @@ detected,La alteración inyectada fue detectada,booleano,—,true;false,NA,datos
 messages,Mensajes intentados en el bloque/escenario,entero,mensajes,100 en la corrida principal,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
 loss_pct,Porcentaje de mensajes no entregados en el bloque,real,%,0.0-100.0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
 wall_s,Duración de pared del bloque,real,s,>0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
-throughput_msg_s,Mensajes entregados por segundo en el bloque,real,mensajes/s,>=0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+throughput_msg_s,Mensajes procesados por segundo (messages / wall_s),real,mensajes/s,>=0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
 cpu_ms_total,Tiempo total de CPU del bloque,real,ms,>=0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
-cpu_ms_per_message,Tiempo de CPU por mensaje en el bloque,real,ms,>=0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+cpu_ms_per_message,Tiempo de CPU del proceso anfitrión dividido entre mensajes del bloque,real,ms/mensaje,>=0,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
 connect_ms,"Tiempos de establecimiento de conexión por canal del bloque; en CSV aparece como cadena JSON",objeto JSON (cadena JSON en CSV),ms,"claves pub-tls, pub-plain, sub-tls, sub-plain; >=0",no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
 subscribe_ms,"Tiempos de suscripción por canal del bloque; en CSV aparece como cadena JSON",objeto JSON (cadena JSON en CSV),ms,"claves sub-tls, sub-plain; >=0",no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
-credentials_visible,"Visibilidad de credenciales por canal en la captura del bloque; en CSV aparece como cadena JSON",objeto JSON (cadena JSON en CSV),—,"{""plain"": false, ""tls"": false}",no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
+credentials_visible,Visibilidad de credenciales por canal en la captura del bloque,objeto JSON (cadena JSON en CSV),—,claves plain y tls; cada valor true o false,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
 environment,"Metadatos de entorno embebidos en el bloque; en CSV aparece como cadena JSON (sistema, versión, arquitectura, procesador, Python, CPUs)",objeto JSON (cadena JSON en CSV),NA,objeto con claves sistema/version_sistema/arquitectura/procesador/python/cpus,no aplica,datos/crudos/main/blocks.jsonl; datos/crudos/sensitivity/blocks.jsonl
 fecha_ejecucion,Fecha/hora de la ejecución original registrada en config.json,cadena ISO-like,NA,YYYY-MM-DD HH:MM:SS,no aplica,datos/crudos/main/config.json (propagada a B4_resultados_brutos.csv)
-commit_id,Identificador del commit auditado que reproduce el análisis,cadena,NA,hash git de 40 caracteres o referencia declarada,no aplica,B4_ejecucion_limpia.md / repositorio git
+commit_id,Commit de referencia del repositorio que conserva los crudos; la versión del ejecutable de noviembre no consta en config.json,cadena,—,40 dígitos hexadecimales,no aplica,B4_ejecucion_limpia.md; B5_preparar_analizar.py
 experimento,Nombre del experimento declarado en la configuración,cadena,NA,texto libre controlado,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
 bloques,Número de bloques del diseño,entero,bloques,entero > 0,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
 mensajes_por_bloque,Mensajes por bloque y escenario,entero,mensajes,entero > 0,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
@@ -61,9 +62,9 @@ tls,Parámetros TLS/cifrado declarados del artefacto,objeto JSON,NA,"objeto con 
 fecha,Fecha/hora declarada de la corrida original,cadena ISO-like,NA,YYYY-MM-DD HH:MM:SS,no aplica,datos/crudos/main/config.json; datos/crudos/sensitivity/config.json
 desajuste_topico_tipo,Indicador derivado de que topic_category difiere de declared_type,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
 desajuste_activo_declarado,Indicador derivado de que content_asset difiere de declared_type,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
-anomalia_latencia,Indicador derivado de latencia fuera de [0,500) ms,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+anomalia_latencia,"Indicador derivado de latencia fuera de [0,500) ms",booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
 anomalia_wire,Indicador derivado de wire_bytes < app_bytes u overhead_bytes < 0,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
-anomalia_exposicion,Indicador derivado de exposición fuera de [0,1] en observador o bróker,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
+anomalia_exposicion,"Indicador derivado de exposición fuera de [0,1] en observador o bróker",booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
 faltante_rss_kb,Indicador derivado de rss_kb nulo por fallo de instrumentación,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
 faltante_decrypt_ok,Indicador derivado de decrypt_ok nulo donde no aplica descifrado,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv
 faltante_tls,Indicador derivado de tls_version nulo en canales plain,booleano,—,true;false,NA,B5_preparar_analizar.py -> datos/procesados/tidy_mensajes.csv

@@ -1,23 +1,23 @@
 metrica,escenario_o_politica,estimacion,unidad,ic95_inf,ic95_sup,tamano_efecto,referencia,prueba,estadistico,p,kendall_w,p_holm,n_bloques,nota
-resumen_escenario,E0,10.558198,ms,9.404351,11.707079,0.0,E0,bootstrap_bloques,,,,,30,sobrecarga=36.324 B; cpu=0.692708 ms; exposicion=1.0; reduccion_exposicion_vs_E0=0.0 %; entrega=100.0 %
-exposicion_observador,E0,1.0,indice_0_1,1.0,1.0,0.0,E0,bootstrap_bloques,,,,,30,reduccion_vs_E0=0.0 %; exposicion_broker=1.0
-cpu_por_mensaje,E0,0.692708,ms,0.505208,0.895833,0.0,E0,bootstrap_bloques,,,,,30,rss_kb instrumentado pero nulo en 12000/12000 por fallo de GetProcessMemoryInfo en Windows; pendiente de corrección
+resumen_escenario,E0,10.558198,ms,9.404351,11.707079,,E0,bootstrap_bloques,,,,,30,sobrecarga=36.324 B; cpu=0.692708 ms; exposicion=1.0; reduccion_exposicion_vs_E0=0.0 %; entrega=100.0 %
+exposicion_observador,E0,1.0,indice_0_1,1.0,1.0,,E0,bootstrap_bloques,,,,,30,reduccion_vs_E0=0.0 %; exposicion_broker=1.0
+cpu_por_mensaje,E0,0.692708,ms,0.505208,0.895833,,E0,bootstrap_bloques,,,,,30,rss_kb instrumentado; 12000/12000 nulos en Windows; sin imputación
 resumen_escenario,E1,10.347746,ms,9.124121,11.638866,-0.100099,E0,bootstrap_bloques,,,,,30,sobrecarga=58.324 B; cpu=0.979167 ms; exposicion=0.1; reduccion_exposicion_vs_E0=90.0 %; entrega=100.0 %
-exposicion_observador,E1,0.1,indice_0_1,0.1,0.1,,E0,bootstrap_bloques,,,,,30,"reduccion_vs_E0=90.0 %; exposicion_broker=1.0; dz omitido: varianza entre bloques casi nula, se reporta Friedman W=1,0"
-cpu_por_mensaje,E1,0.979167,ms,0.682292,1.270964,0.289855,E0,bootstrap_bloques,,,,,30,rss_kb instrumentado pero nulo en 12000/12000 por fallo de GetProcessMemoryInfo en Windows; pendiente de corrección
+exposicion_observador,E1,0.1,indice_0_1,0.1,0.1,,E0,bootstrap_bloques,,,,,30,reduccion_vs_E0=90.0 %; exposicion_broker=1.0; dz omitido por dispersión mínima de las diferencias; ver W global
+cpu_por_mensaje,E1,0.979167,ms,0.682292,1.270964,0.289855,E0,bootstrap_bloques,,,,,30,rss_kb instrumentado; 12000/12000 nulos en Windows; sin imputación
 resumen_escenario,E2,10.725572,ms,9.632469,11.79527,0.084804,E0,bootstrap_bloques,,,,,30,sobrecarga=68.324 B; cpu=0.75 ms; exposicion=0.65; reduccion_exposicion_vs_E0=35.0 %; entrega=100.0 %
-exposicion_observador,E2,0.65,indice_0_1,0.65,0.65,,E0,bootstrap_bloques,,,,,30,"reduccion_vs_E0=35.0 %; exposicion_broker=0.3; dz omitido: varianza entre bloques casi nula, se reporta Friedman W=1,0"
-cpu_por_mensaje,E2,0.75,ms,0.541667,0.974089,0.070298,E0,bootstrap_bloques,,,,,30,rss_kb instrumentado pero nulo en 12000/12000 por fallo de GetProcessMemoryInfo en Windows; pendiente de corrección
+exposicion_observador,E2,0.65,indice_0_1,0.65,0.65,,E0,bootstrap_bloques,,,,,30,reduccion_vs_E0=35.0 %; exposicion_broker=0.3; dz omitido por dispersión mínima de las diferencias; ver W global
+cpu_por_mensaje,E2,0.75,ms,0.541667,0.974089,0.070298,E0,bootstrap_bloques,,,,,30,rss_kb instrumentado; 12000/12000 nulos en Windows; sin imputación
 resumen_escenario,E3,10.046163,ms,8.925923,11.215738,-0.248855,E0,bootstrap_bloques,,,,,30,sobrecarga=73.878667 B; cpu=1.364583 ms; exposicion=0.177067; reduccion_exposicion_vs_E0=82.2933 %; entrega=100.0 %
-exposicion_observador,E3,0.177067,indice_0_1,0.1756,0.178533,,E0,bootstrap_bloques,,,,,30,"reduccion_vs_E0=82.2933 %; exposicion_broker=0.4743; dz omitido: varianza entre bloques casi nula, se reporta Friedman W=1,0"
-cpu_por_mensaje,E3,1.364583,ms,1.046875,1.729297,0.675163,E0,bootstrap_bloques,,,,,30,rss_kb instrumentado pero nulo en 12000/12000 por fallo de GetProcessMemoryInfo en Windows; pendiente de corrección
+exposicion_observador,E3,0.177067,indice_0_1,0.1756,0.178533,,E0,bootstrap_bloques,,,,,30,reduccion_vs_E0=82.2933 %; exposicion_broker=0.4743; dz omitido por dispersión mínima de las diferencias; ver W global
+cpu_por_mensaje,E3,1.364583,ms,1.046875,1.729297,0.675163,E0,bootstrap_bloques,,,,,30,rss_kb instrumentado; 12000/12000 nulos en Windows; sin imputación
 latencia_ms,E0;E1;E2;E3,,,,,0.038222,entre_escenarios,Friedman,3.44,0.328628,0.038222,,30,Kendall W reportado como tamaño del efecto; IC95 por escenario arriba
 cpu_ms,E0;E1;E2;E3,,,,,0.18365,entre_escenarios,Friedman,16.528517,0.000883402,0.18365,,30,Kendall W reportado como tamaño del efecto; IC95 por escenario arriba
 exposicion,E0;E1;E2;E3,,,,,1.0,entre_escenarios,Friedman,90.0,2.19057e-19,1.0,,30,Kendall W reportado como tamaño del efecto; IC95 por escenario arriba
-posthoc_latencia,E3 vs E0,-0.512035,ms,,,-0.248855,E0,Wilcoxon,,0.1347350832,,0.20967981,30,diferencia_media=E3 menos referencia
-posthoc_latencia,E3 vs E1,-0.301583,ms,,,-0.152176,E1,Wilcoxon,,0.1048399042,,0.20967981,30,diferencia_media=E3 menos referencia
-posthoc_latencia,E3 vs E2,-0.67941,ms,,,-0.359168,E2,Wilcoxon,,0.0576879289,,0.17306379,30,diferencia_media=E3 menos referencia
-deteccion_alteracion,E0,0.0,%,0.0,11.3513,,30 alteraciones inyectadas,Wilson_IC95,0/30,,,,,mecanismo=ninguno
-deteccion_alteracion,E1,100.0,%,88.6487,100.0,,30 alteraciones inyectadas,Wilson_IC95,30/30,,,,,mecanismo=registro_tls
-deteccion_alteracion,E2,100.0,%,88.6487,100.0,,30 alteraciones inyectadas,Wilson_IC95,30/30,,,,,mecanismo=etiqueta_gcm
-deteccion_alteracion,E3,100.0,%,88.6487,100.0,,30 alteraciones inyectadas,Wilson_IC95,30/30,,,,,mecanismo=etiqueta_gcm
+posthoc_latencia,E3 vs E0,-0.512035,ms,-1.221511,0.175648,-0.248855,E0,Wilcoxon,159.0,0.1347350832,,0.20967981,30,Exploratorio: media y bootstrap de diferencias E3 menos referencia; p bilateral de rangos con signo
+posthoc_latencia,E3 vs E1,-0.301583,ms,-0.946473,0.441503,-0.152176,E1,Wilcoxon,153.0,0.1048399042,,0.20967981,30,Exploratorio: media y bootstrap de diferencias E3 menos referencia; p bilateral de rangos con signo
+posthoc_latencia,E3 vs E2,-0.67941,ms,-1.401739,-0.055915,-0.359168,E2,Wilcoxon,140.0,0.0576879289,,0.17306379,30,Exploratorio: media y bootstrap de diferencias E3 menos referencia; p bilateral de rangos con signo
+deteccion_alteracion,E0,0.0,%,0.0,11.3513,,30 alteraciones inyectadas,Wilson_IC95,0/30,,,,,mecanismos: {'ninguno': 30}
+deteccion_alteracion,E1,100.0,%,88.6487,100.0,,30 alteraciones inyectadas,Wilson_IC95,30/30,,,,,mecanismos: {'registro_tls': 30}
+deteccion_alteracion,E2,100.0,%,88.6487,100.0,,30 alteraciones inyectadas,Wilson_IC95,30/30,,,,,mecanismos: {'etiqueta_gcm': 30}
+deteccion_alteracion,E3,100.0,%,88.6487,100.0,,30 alteraciones inyectadas,Wilson_IC95,30/30,,,,,"mecanismos: {'etiqueta_gcm': 23, 'registro_tls': 7}"

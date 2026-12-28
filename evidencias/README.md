@@ -16,30 +16,32 @@ evidencias/
 ├── datos/procesados/{tidy_mensajes,tidy_sensibilidad,tamper_tidy,bloques_brutos}.csv
 ├── B1_*.{csv,md,png}          matriz, bitácora, estado del arte, verificación en vivo
 ├── fuentes/                   capturas, JSON y texto de las verificaciones
-├── B2_*.{csv,md}              diccionario (71 filas), validez, ficha FAIR
+├── B2_*.{csv,md}              diccionario (72 filas), validez, ficha FAIR
 ├── B3_*.{txt,md}              hashes SHA-256, ficha de recolección, protección de datos
 ├── B4_*.{md,csv}              diseño, ejecución limpia, resultados brutos por bloque (18 columnas)
 ├── B5_*.{py,csv}              preparación, bitácora, supuestos, resultados y sensibilidad
 ├── B6_*.{py,png,md,csv}       figuras a 300 dpi, interpretación y trazabilidad
 ├── B7_*.{csv,md}              matriz objetivo-hallazgo, discusión y conclusiones
-├── B8_*.{md}                  resumen/abstract, revista objetivo, métodos (263 palabras), declaración de IA
+├── B8_*.{md}                  resumen/abstract, revista objetivo, métodos (258 palabras), declaración de IA
 ├── B9_*.{csv,md}              autoevaluación CTA y guion de sustentación
 └── B10_declaracion_integridad.md  declaración de integridad con firma manual pendiente
 ```
 
 ## Ejecución en entorno limpio
 
-Requiere Python 3.11 o superior. Desde la raíz que contiene `evidencias/`:
+Entorno de referencia: Windows y Python 3.13.12. Extraer el ZIP o clonar la copia Git portátil con `git clone analisis.bundle replica`. Ejecutar desde la raíz que contiene `evidencias/`:
 
 ```
 python -m venv .venv
 .venv/Scripts/python -m pip install -r evidencias/requirements.txt   # Windows
+.venv/Scripts/python -I evidencias/manifest.py evidencias --check
 .venv/Scripts/python -I evidencias/reproducir.py
-.venv/Scripts/python -I evidencias/manifest.py evidencias
 .venv/Scripts/python -I evidencias/manifest.py evidencias --check
 ```
 
-En Linux/macOS sustituir `.venv/Scripts/python` por `.venv/bin/python`. `reproducir.py` regenera todos los derivados desde `datos/crudos/` sin modificar los crudos; `manifest.py` calcula o comprueba el SHA-256 de todos los archivos excepto `MANIFEST_SHA256.txt`. La verificación en un clon limpio se documenta en `B4_ejecucion_limpia.md` y el paquete portátil se distribuye como `analisis.bundle`. Repositorio remoto privado: `https://github.com/BrayanAndres1707/SIS233_Collanqui_Larico`.
+En Linux/macOS sustituir `.venv/Scripts/python` por `.venv/bin/python`. `reproducir.py` verifica las nueve huellas B3 y regenera doce derivados de B4–B6. El manifiesto de referencia se comprueba antes y después, sin sobrescribirlo. Solo para preparar una nueva edición, `python -I evidencias/manifest.py evidencias` genera el listado SHA-256 de `evidencias/` excepto el propio manifiesto. Ver `B4_ejecucion_limpia.md`. Remoto privado: `https://github.com/BrayanAndres1707/SIS233_Collanqui_Larico`.
+
+Las capturas web son evidencia fechada. Para renovarlas en una copia de trabajo se usaron Playwright 1.66.1, Chromium y Pillow 13.0.0. Con el navegador instalado, `python -I evidencias/fuentes/verificar.py` actualiza capturas, registro y matriz; revisar los pasajes, fechas y bitácora antes de editar el manifiesto. `python -I evidencias/fuentes/verificar.py unir` recompone la imagen desde las capturas guardadas.
 
 ## Resultados y pendientes
 
@@ -47,4 +49,4 @@ E3 reduce la exposición al observador de 1,000 a 0,177067 (82,29 %; IC 95 % 0,1
 
 ## Licencia
 
-Datos y capturas: CC BY 4.0 (`B2_ficha_FAIR.md`). Código y scripts: MIT (`LICENSE`). Sin claves, certificados ni datos personales (`B3_plan_proteccion_datos.md`).
+Datos experimentales: CC BY 4.0 (`B2_ficha_FAIR.md`). Código y scripts: MIT (`LICENSE`). Los materiales de terceros conservan sus respectivas licencias. Ver `B3_plan_proteccion_datos.md`.
